@@ -1,0 +1,157 @@
+.side-nav {
+  position: sticky;
+  top: 0;
+  width: 240px;
+  height: 100vh;
+  flex: 0 0 240px;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 17px 19px;
+  border-right: 1px solid var(--outline);
+  background: var(--paper);
+}
+
+.side-nav-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2px 12px 25px;
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.brand-label {
+  margin-top: 5px;
+  color: var(--muted);
+  font: 500 9px/1 'IBM Plex Mono', monospace;
+  letter-spacing: 0.13em;
+}
+
+.side-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.side-nav-link {
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  color: #56554f;
+  font-size: 13px;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.side-nav-link svg {
+  width: 20px;
+  height: 20px;
+  color: #74736d;
+}
+
+.side-nav-link:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.side-nav-link.active {
+  background: var(--primary-tint);
+  color: var(--primary-hover);
+  font-weight: 600;
+}
+
+.side-nav-link.active svg {
+  color: var(--primary);
+}
+
+.nav-count {
+  min-width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #e8e4d9;
+  color: #665c49;
+  font: 500 10px 'IBM Plex Mono', monospace;
+}
+
+.view-site-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding: 12px;
+  border-top: 1px solid var(--outline);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.view-site-link:hover {
+  color: var(--primary-hover);
+}
+
+.icon-button {
+  width: 36px;
+  height: 36px;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--outline);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.side-nav-close {
+  position: absolute;
+  top: -4px;
+  right: 0;
+}
+
+.nav-scrim {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .side-nav {
+    position: fixed;
+    z-index: 8;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(290px, calc(100vw - 54px));
+    height: 100dvh;
+    overflow-y: auto;
+    padding: 23px 17px 18px;
+    box-shadow: 16px 0 40px rgb(38 38 36 / 9%);
+    transform: translateX(-105%);
+    transition: transform 180ms ease;
+  }
+
+  .side-nav-open {
+    transform: translateX(0);
+  }
+
+  .side-nav-close {
+    display: inline-flex;
+  }
+
+  .nav-scrim {
+    position: fixed;
+    z-index: 7;
+    inset: 0;
+    display: block;
+    border: 0;
+    background: rgb(38 38 36 / 35%);
+  }
+}

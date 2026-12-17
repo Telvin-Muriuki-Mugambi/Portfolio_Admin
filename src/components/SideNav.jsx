@@ -1,1 +1,51 @@
 import '../styles/components/sidenav.css'
+import ViewWeekOutlinedIcon from '@mui/icons-material/ViewWeekOutlined';
+import WorkHistoryOutlinedIcon from '@mui/icons-material/WorkHistoryOutlined';
+import CodeOutlinedIcon from '@mui/icons-material/CodeOutlined';
+import FolderCopyOutlinedIcon from '@mui/icons-material/FolderCopyOutlined';
+import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
+import MailOutlinedIcon from '@mui/icons-material/MailOutlined';
+
+const links = [
+  { label: 'Overview', path: '/', id: 'dashboard', Icon: ViewWeekOutlinedIcon },
+  { label: 'Experience', path: '/experience', id: 'experience', Icon: WorkHistoryOutlinedIcon },
+  { label: 'Tech Stack', path: '/tech-stack', id: 'tech-stack', Icon: CodeOutlinedIcon },
+  { label: 'Projects', path: '/projects', id: 'projects', Icon: FolderCopyOutlinedIcon },
+  { label: 'Blog', path: '/blog', id: 'blog', Icon: AssignmentOutlinedIcon },
+  { label: 'Inquiries', path: '/inquiries', id: 'inquiries', Icon: MailOutlinedIcon },
+]
+
+export default function SideNav({ activePage, mobileOpen, onNavigate, onClose }) {
+  return (
+    <aside className={`side-nav${mobileOpen ? ' side-nav-open' : ''}`}>
+      <div className="side-nav-brand">
+        <a href="/" className="brand-name" onClick={(event) => onNavigate(event, '/')}>
+          Claire Mercer
+        </a>
+        <span className="brand-label">ADMIN</span>
+        <button className="icon-button side-nav-close" type="button" aria-label="Close navigation" onClick={onClose}>
+          <span className="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <nav className="side-nav-links" aria-label="Admin navigation">
+        {links.map(({ label, path, id, Icon }) => (
+          <a
+            key={id}
+            href={path}
+            className={`side-nav-link${activePage === id ? ' active' : ''}`}
+            aria-current={activePage === id ? 'page' : undefined}
+            onClick={(event) => onNavigate(event, path)}
+          >
+            <Icon aria-hidden="true" />
+            <span>{label}</span>
+            {id === 'inquiries' && <span className="nav-count">3</span>}
+          </a>
+        ))}
+      </nav>
+      <a className="view-site-link" href="/">
+        <span>View Site</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </aside>
+  )
+}

@@ -1,0 +1,252 @@
+.inbox-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.inbox-stat {
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 17px;
+}
+
+.inbox-stat strong {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.inbox-stat:first-child strong {
+  font-size: 26px;
+}
+
+.inbox-stat .status-available {
+  color: var(--green);
+  font-size: 15px;
+}
+
+.inbox-section {
+  margin-top: 32px;
+}
+
+.inbox-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 10px 0 15px;
+  border-bottom: 1px solid var(--outline);
+}
+
+.inbox-filters button {
+  min-height: 31px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: #686760;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.inbox-filters button:hover {
+  background: var(--surface-hover);
+}
+
+.inbox-filters button.selected {
+  border-color: #d3dfe0;
+  background: var(--primary-tint);
+  color: var(--primary-hover);
+  font-weight: 600;
+}
+
+.inbox-filters button span {
+  min-width: 17px;
+  padding: 2px 4px;
+  border-radius: 99px;
+  background: #d6e3e5;
+  font: 10px 'IBM Plex Mono', monospace;
+  text-align: center;
+}
+
+.inquiry-cards {
+  display: flex;
+  flex-direction: column;
+}
+
+.inquiry-card {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--outline);
+}
+
+.inquiry-card.unread {
+  position: relative;
+}
+
+.inquiry-card.unread::before {
+  position: absolute;
+  top: 24px;
+  left: -12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  content: '';
+}
+
+.inquiry-card-header,
+.inquiry-person,
+.inquiry-meta {
+  display: flex;
+}
+
+.inquiry-card-header {
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.inquiry-person {
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dcdad2;
+  border-radius: 50%;
+  background: #efeee8;
+  color: #66645c;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.inquiry-person h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.inquiry-person div > span {
+  display: block;
+  overflow: hidden;
+  max-width: 260px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 10px;
+  text-overflow: ellipsis;
+}
+
+.inquiry-meta {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+}
+
+.inquiry-meta time {
+  color: var(--muted);
+  font: 10px 'IBM Plex Mono', monospace;
+}
+
+.inquiry-message {
+  margin: 14px 0 12px 47px;
+  color: #4f4e48;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.reply-status {
+  display: inline-block;
+  margin: 0 0 10px 47px;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.inquiry-actions {
+  margin-left: 47px;
+}
+
+.inquiry-actions .button {
+  min-height: 32px;
+  padding: 6px 10px;
+  font-size: 10px;
+}
+
+.reply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px;
+  margin: 15px 0 0 47px;
+  border: 1px solid var(--outline);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+.reply-form > label {
+  font: 500 10px 'IBM Plex Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.reply-form > span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.empty-inbox {
+  padding: 44px 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-inbox strong {
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.empty-inbox p {
+  margin: 8px 0 0;
+  font-size: 12px;
+}
+
+@media (max-width: 560px) {
+  .inbox-stats {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .inbox-stat {
+    min-height: 70px;
+  }
+
+  .inquiry-card-header {
+    flex-direction: column;
+  }
+
+  .inquiry-meta {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .inquiry-message,
+  .reply-status,
+  .inquiry-actions,
+  .reply-form {
+    margin-left: 0;
+  }
+
+  .inquiry-card.unread::before {
+    left: -10px;
+  }
+}

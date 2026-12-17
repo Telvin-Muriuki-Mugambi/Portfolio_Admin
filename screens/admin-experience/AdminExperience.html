@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experience — Admin — Claire Mercer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="11d5888c914e0449===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B6978',
+        'on-primary': '#F5F4F0',
+        'primary-hover': '#2C515D',
+        'primary-tint': '#E6EEF0',
+        'on-primary-tint': '#2C515D',
+        'surface': '#F5F4F0',
+        'on-surface': '#262624',
+        'surface-paper': '#FAF9F6',
+        'surface-hover': '#ECEAE4',
+        'on-surface-muted': '#666560',
+        'outline': '#E2E0D8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'section-lg': '64px',
+        'hero': '80px',
+        'page-margin-mobile': '20px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['42px', { lineHeight: '49px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '35px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '35px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.9px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'toast-dismiss': '2200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'toast-dismiss': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'toast-dismiss': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-tint selection:text-on-primary-tint">
+  <div class="min-h-screen flex flex-col sm:flex-row">
+
+    <!-- Left Admin Navigation Sidebar -->
+    <aside class="bg-surface-paper border-b sm:border-b-0 sm:border-r border-outline sm:w-60 sm:shrink-0 sm:min-h-screen flex flex-col">
+      <div class="px-5 sm:px-6 h-16 sm:h-auto sm:pt-7 sm:pb-5 flex items-center justify-between sm:border-b sm:border-outline">
+        <div class="flex items-center gap-2.5">
+          <a href="../admin-dashboard/AdminDashboard.html" class="font-headline font-semibold text-body-md text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="body-md">Claire Mercer</span>
+          </a>
+          <span data-design-text-token="label-md" class="font-label text-label-md px-2 py-0.5 rounded-sm bg-primary-tint text-on-primary-tint">ADMIN</span>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <!-- COMPONENT: button-icon -->
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="sm:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-outline bg-surface-paper text-on-surface hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Desktop Sidebar Navigation -->
+      <div class="hidden sm:flex sm:flex-col sm:justify-between sm:flex-1 sm:px-4 sm:py-5">
+        <nav aria-label="Admin primary" class="flex flex-col gap-1">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Overview</span>
+          </a>
+          <a href="#top" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-tint text-on-primary-tint font-medium transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">work_history</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Experience</span>
+          </a>
+          <a href="../admin-techstack/AdminTechStack.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Tech Stack</span>
+          </a>
+          <a href="../admin-projects/AdminProjects.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Projects</span>
+          </a>
+          <a href="../admin-blog/AdminBlog.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">article</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Blog</span>
+          </a>
+          <a href="../admin-inquiries/AdminInquiries.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Inquiries</span>
+          </a>
+        </nav>
+
+        <div class="pt-4 border-t border-outline">
+          <a href="../home/Home.html" class="flex items-center justify-between px-3 py-2 rounded font-label text-label-md text-on-surface-muted hover:text-primary hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">View Site ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Drawer -->
+      <div id="mobile-nav-drawer" class="hidden sm:hidden bg-surface border-t border-outline">
+        <nav aria-label="Mobile admin navigation" class="px-5 py-2">
+          <!-- COMPONENT: list-interactive -->
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="divide-y divide-outline">
+            <li>
+              <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Overview</span>
+              </a>
+            </li>
+            <li>
+              <a href="#top" aria-current="page" class="flex items-center min-h-[44px] px-2 text-primary font-medium">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Experience</span>
+              </a>
+            </li>
+            <li>
+              <a href="../admin-techstack/AdminTechStack.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Tech Stack</span>
+              </a>
+            </li>
+            <li>
+              <a href="../admin-projects/AdminProjects.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Projects</span>
+              </a>
+            </li>
+            <li>
+              <a href="../admin-blog/AdminBlog.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Blog</span>
+              </a>
+            </li>
+            <li>
+              <a href="../admin-inquiries/AdminInquiries.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Inquiries</span>
+              </a>
+            </li>
+            <li>
+              <a href="../home/Home.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md">View Site ↗</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Right Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Main Admin Experience Workspace -->
+    <main id="top" class="flex-1 w-full max-w-[920px] mx-auto px-5 sm:px-10">
+
+      <!-- 1. Page Header -->
+      <section class="pt-12 sm:pt-14 pb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div class="flex flex-col gap-2">
+          <!-- COMPONENT: typography-label-sm -->
+          <span data-component-id="typography-label-sm" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">EXPERIENCE MANAGER</span>
+
+          <!-- COMPONENT: typography-headline-lg -->
+          <h1 data-component-id="typography-headline-lg" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface">Professional Experience</h1>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-[60ch]">
+            Add, reorder, or refine the roles displayed in your public Home timeline.
+          </p>
+        </div>
+
+        <a href="../home/Home.html" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded bg-surface-paper border border-outline text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Preview on Home ↗</span>
+        </a>
+      </section>
+
+      <!-- 2. Add Professional Experience Form -->
+      <section aria-labelledby="add-role-heading" class="py-8 border-y border-outline">
+        <div class="flex items-baseline justify-between gap-4 mb-6">
+          <h2 id="add-role-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+            Add Experience Entry
+          </h2>
+          <span id="form-mode-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">New timeline item</span>
+        </div>
+
+        <form id="experience-form" class="p-5 sm:p-6 rounded bg-surface-paper border border-outline flex flex-col gap-5">
+          <!-- Role & Company -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Role / Title</span>
+              <input id="role-input" type="text" required placeholder="e.g. Principal Product Engineer" class="w-full px-3.5 py-2.5 rounded bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Company / Organization</span>
+              <input id="company-input" type="text" required placeholder="e.g. Cascade Systems" class="w-full px-3.5 py-2.5 rounded bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+          </div>
+
+          <!-- Dates & Location -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Start Year</span>
+              <input id="start-year-input" type="text" required placeholder="2024" class="w-full px-3.5 py-2.5 rounded bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change tabular-nums">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">End Year</span>
+              <input id="end-year-input" type="text" placeholder="Now" class="w-full px-3.5 py-2.5 rounded bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change tabular-nums disabled:opacity-50">
+            </label>
+
+            <label class="flex items-center gap-2.5 py-2.5 cursor-pointer">
+              <input id="current-role-checkbox" type="checkbox" class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Current role (—Now)</span>
+            </label>
+          </div>
+
+          <!-- Impact Summary -->
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Impact Statement (1–2 lines)</span>
+            <textarea id="impact-input" rows="3" required placeholder="Concise summary of architectural ownership, outcomes, or measurable impact..." class="w-full px-3.5 py-2.5 rounded bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change resize-y"></textarea>
+          </label>
+
+          <!-- Form Actions -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <!-- COMPONENT: button-primary -->
+            <button id="save-role-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md font-medium">Add to Timeline</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button id="clear-form-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-4 py-2.5 rounded bg-surface border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Clear</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 3. Published Experience Timeline -->
+      <section class="py-12 flex flex-col gap-5">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 data-component-id="typography-label-sm" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">PUBLISHED TIMELINE</h2>
+          <span id="role-count-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">3 roles</span>
+        </div>
+
+        <ul id="experience-list" class="divide-y divide-outline border-y border-outline">
+          <li class="exp-row grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 py-5 items-baseline -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <div class="sm:col-span-3 flex items-center gap-2.5">
+              <span data-design-text-token="label-md" class="exp-dates font-label text-label-md text-on-surface-muted tabular-nums">2023—Now</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md px-2 py-0.5 rounded-sm bg-primary-tint text-on-primary-tint">Current</span>
+            </div>
+            <div class="sm:col-span-7 flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="exp-heading font-title text-title-md text-on-surface">Staff Product Engineer · Northwind Labs</h3>
+              <p data-design-text-token="body-md" class="exp-impact font-body text-body-md text-on-surface-muted text-pretty">
+                Leading frontend architecture and design system tooling for an observability platform serving 18,000 engineers.
+              </p>
+            </div>
+            <div class="sm:col-span-2 flex items-center sm:justify-end gap-3 pt-1 sm:pt-0">
+              <button type="button" class="edit-exp-btn font-label text-label-md text-primary hover:text-primary-hover">Edit</button>
+              <button type="button" class="remove-exp-btn font-label text-label-md text-on-surface-muted hover:text-on-surface">Remove</button>
+            </div>
+          </li>
+
+          <li class="exp-row grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 py-5 items-baseline -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <div class="sm:col-span-3 flex items-center gap-2.5">
+              <span data-design-text-token="label-md" class="exp-dates font-label text-label-md text-on-surface-muted tabular-nums">2020—2023</span>
+            </div>
+            <div class="sm:col-span-7 flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="exp-heading font-title text-title-md text-on-surface">Senior Software Engineer · Harbor Analytics</h3>
+              <p data-design-text-token="body-md" class="exp-impact font-body text-body-md text-on-surface-muted text-pretty">
+                Owned the core reporting workspace and query builder, cutting p95 dashboard load times from 2.4s to 480ms.
+              </p>
+            </div>
+            <div class="sm:col-span-2 flex items-center sm:justify-end gap-3 pt-1 sm:pt-0">
+              <button type="button" class="edit-exp-btn font-label text-label-md text-primary hover:text-primary-hover">Edit</button>
+              <button type="button" class="remove-exp-btn font-label text-label-md text-on-surface-muted hover:text-on-surface">Remove</button>
+            </div>
+          </li>
+
+          <li class="exp-row grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 py-5 items-baseline -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <div class="sm:col-span-3 flex items-center gap-2.5">
+              <span data-design-text-token="label-md" class="exp-dates font-label text-label-md text-on-surface-muted tabular-nums">2017—2020</span>
+            </div>
+            <div class="sm:col-span-7 flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="exp-heading font-title text-title-md text-on-surface">Product Engineer · Fieldwork Studio</h3>
+              <p data-design-text-token="body-md" class="exp-impact font-body text-body-md text-on-surface-muted text-pretty">
+                Partnered with seed-stage founders to ship MVPs, customer portals, and accessible marketing sites.
+              </p>
+            </div>
+            <div class="sm:col-span-2 flex items-center sm:justify-end gap-3 pt-1 sm:pt-0">
+              <button type="button" class="edit-exp-btn font-label text-label-md text-primary hover:text-primary-hover">Edit</button>
+              <button type="button" class="remove-exp-btn font-label text-label-md text-on-surface-muted hover:text-on-surface">Remove</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Minimalist Footer -->
+    <footer class="border-t border-outline mt-16">
+      <div class="max-w-[920px] mx-auto px-5 sm:px-10 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">© 2026 Claire Mercer · Studio Admin</span>
+        <nav aria-label="Admin footer links" class="flex items-center gap-6">
+          <a href="../home/Home.html" class="font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change ease-state-change">Public Site ↗</a>
+          <a href="../projects/Projects.html" class="font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change ease-state-change">Projects</a>
+          <a href="../blog/Blog.html" class="font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change ease-state-change">Blog</a>
+        </nav>
+      </div>
+    </footer>
+
+    </div>
+
+  </div>
+
+  <!-- Toast Feedback Notification -->
+  <!-- COMPONENT: toast-success -->
+  <div id="exp-toast" role="status" aria-live="polite" data-component-id="toast-success" data-component-type="toast" data-component-variant="success" class="hidden fixed bottom-5 right-5 z-40 inline-flex items-center gap-3 px-4 py-2.5 rounded bg-on-surface text-surface">
+    <span id="exp-toast-message" data-design-text-token="label-md" class="font-label text-label-md">Experience updated</span>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isOpen = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', isOpen);
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      var toastEl = document.getElementById('exp-toast');
+      var toastMsg = document.getElementById('exp-toast-message');
+      var toastTimer;
+      function showToast(msg) {
+        if (!toastEl || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.add('hidden');
+        }, 2200);
+      }
+
+      var form = document.getElementById('experience-form');
+      var roleInput = document.getElementById('role-input');
+      var companyInput = document.getElementById('company-input');
+      var startInput = document.getElementById('start-year-input');
+      var endInput = document.getElementById('end-year-input');
+      var currentCheckbox = document.getElementById('current-role-checkbox');
+      var impactInput = document.getElementById('impact-input');
+      var clearBtn = document.getElementById('clear-form-btn');
+      var expList = document.getElementById('experience-list');
+      var countLabel = document.getElementById('role-count-label');
+
+      function updateCount() {
+        if (!expList || !countLabel) return;
+        var count = expList.querySelectorAll('li.exp-row').length;
+        countLabel.textContent = count + (count === 1 ? ' role' : ' roles');
+      }
+
+      if (currentCheckbox && endInput) {
+        currentCheckbox.addEventListener('change', function () {
+          endInput.disabled = currentCheckbox.checked;
+          if (currentCheckbox.checked) {
+            endInput.value = 'Now';
+          } else if (endInput.value === 'Now') {
+            endInput.value = '';
+          }
+        });
+      }
+
+      if (clearBtn && form && endInput) {
+        clearBtn.addEventListener('click', function () {
+          form.reset();
+          endInput.disabled = false;
+        });
+      }
+
+      function bindRowActions(row) {
+        var removeBtn = row.querySelector('.remove-exp-btn');
+        if (removeBtn) {
+          removeBtn.addEventListener('click', function () {
+            row.remove();
+            updateCount();
+            showToast('Role removed from timeline');
+          });
+        }
+        var editBtn = row.querySelector('.edit-exp-btn');
+        if (editBtn) {
+          editBtn.addEventListener('click', function () {
+            var heading = row.querySelector('.exp-heading');
+            var dates = row.querySelector('.exp-dates');
+            var impact = row.querySelector('.exp-impact');
+            if (heading) {
+              var parts = heading.textContent.split('·');
+              roleInput.value = (parts[0] || '').trim();
+              companyInput.value = (parts[1] || '').trim();
+            }
+            if (dates) {
+              var dParts = dates.textContent.split('—');
+              startInput.value = (dParts[0] || '').trim();
+              var endVal = (dParts[1] || '').trim();
+              if (endVal === 'Now') {
+                currentCheckbox.checked = true;
+                endInput.disabled = true;
+                endInput.value = 'Now';
+              } else {
+                currentCheckbox.checked = false;
+                endInput.disabled = false;
+                endInput.value = endVal;
+              }
+            }
+            if (impact) {
+              impactInput.value = impact.textContent.trim();
+            }
+            roleInput.focus();
+            showToast('Loaded role into editor');
+          });
+        }
+      }
+
+      document.querySelectorAll('#experience-list li.exp-row').forEach(bindRowActions);
+
+      if (form && expList) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var role = roleInput.value.trim();
+          var company = companyInput.value.trim();
+          var start = startInput.value.trim();
+          var end = currentCheckbox.checked ? 'Now' : (endInput.value.trim() || 'Now');
+          var impact = impactInput.value.trim();
+          if (!role || !company || !start || !impact) return;
+
+          var li = document.createElement('li');
+          li.className = 'exp-row grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 py-5 items-baseline -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change';
+          var currentBadge = end === 'Now'
+            ? '<span data-design-text-token="label-md" class="font-label text-label-md px-2 py-0.5 rounded-sm bg-primary-tint text-on-primary-tint">Current</span>'
+            : '';
+          li.innerHTML =
+            '<div class="sm:col-span-3 flex items-center gap-2.5">' +
+              '<span data-design-text-token="label-md" class="exp-dates font-label text-label-md text-on-surface-muted tabular-nums">' + start + '—' + end + '</span>' +
+              currentBadge +
+            '</div>' +
+            '<div class="sm:col-span-7 flex flex-col gap-1">' +
+              '<h3 data-design-text-token="title-md" class="exp-heading font-title text-title-md text-on-surface"></h3>' +
+              '<p data-design-text-token="body-md" class="exp-impact font-body text-body-md text-on-surface-muted text-pretty"></p>' +
+            '</div>' +
+            '<div class="sm:col-span-2 flex items-center sm:justify-end gap-3 pt-1 sm:pt-0">' +
+              '<button type="button" class="edit-exp-btn font-label text-label-md text-primary hover:text-primary-hover">Edit</button>' +
+              '<button type="button" class="remove-exp-btn font-label text-label-md text-on-surface-muted hover:text-on-surface">Remove</button>' +
+            '</div>';
+          li.querySelector('.exp-heading').textContent = role + ' · ' + company;
+          li.querySelector('.exp-impact').textContent = impact;
+
+          expList.prepend(li);
+          bindRowActions(li);
+          updateCount();
+          form.reset();
+          endInput.disabled = false;
+          showToast('Role added to experience timeline');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
