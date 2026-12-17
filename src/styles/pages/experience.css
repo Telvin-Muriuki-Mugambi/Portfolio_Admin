@@ -1,0 +1,117 @@
+.experience-form-panel {
+  margin-bottom: 42px;
+}
+
+.experience-form-panel .section-heading {
+  margin-bottom: 20px;
+}
+
+.checkbox-field.field-span {
+  grid-column: 1 / -1;
+}
+
+.timeline-section {
+  margin-top: 0;
+}
+
+.timeline-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-left: 19px;
+}
+
+.timeline-list::before {
+  position: absolute;
+  top: 6px;
+  bottom: 8px;
+  left: 4px;
+  width: 1px;
+  background: #d7d4cb;
+  content: '';
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 13px;
+}
+
+.timeline-marker {
+  position: absolute;
+  top: 4px;
+  left: -19px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.timeline-date {
+  padding-top: 2px;
+  color: var(--muted);
+  font: 10px 'IBM Plex Mono', monospace;
+}
+
+.timeline-card {
+  padding: 16px 17px;
+  border: 1px solid var(--outline);
+  border-radius: 7px;
+  background: var(--paper);
+}
+
+.timeline-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.timeline-card h3 {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.timeline-card h3 span {
+  font-weight: 400;
+}
+
+.current-label {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.timeline-card > p {
+  margin: 10px 0 0;
+  color: #5c5b55;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.row-actions .button {
+  min-height: 30px;
+  padding: 5px 9px;
+  font-size: 10px;
+}
+
+@media (max-width: 560px) {
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .timeline-card-header {
+    flex-direction: column;
+  }
+
+  .timeline-date {
+    font-weight: 500;
+  }
+}

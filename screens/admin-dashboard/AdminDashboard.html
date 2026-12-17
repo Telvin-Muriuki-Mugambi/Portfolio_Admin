@@ -1,0 +1,545 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Claire Mercer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="11d5888c914e0449===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B6978',
+        'on-primary': '#F5F4F0',
+        'primary-hover': '#2C515D',
+        'primary-tint': '#E6EEF0',
+        'on-primary-tint': '#2C515D',
+        'surface': '#F5F4F0',
+        'on-surface': '#262624',
+        'surface-paper': '#FAF9F6',
+        'surface-hover': '#ECEAE4',
+        'on-surface-muted': '#666560',
+        'outline': '#E2E0D8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'section-lg': '64px',
+        'hero': '80px',
+        'page-margin-mobile': '20px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['42px', { lineHeight: '49px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '35px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '35px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.9px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'toast-dismiss': '2200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'toast-dismiss': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'toast-dismiss': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-tint selection:text-on-primary-tint">
+  <div class="min-h-screen flex flex-col sm:flex-row">
+
+    <!-- Left Admin Navigation Sidebar -->
+    <aside class="bg-surface-paper border-b sm:border-b-0 sm:border-r border-outline sm:w-60 sm:shrink-0 sm:min-h-screen flex flex-col">
+      <div class="px-5 sm:px-6 h-16 sm:h-auto sm:pt-7 sm:pb-5 flex items-center justify-between sm:border-b sm:border-outline">
+        <div class="flex items-center gap-2.5">
+          <a href="#top" class="font-headline font-semibold text-body-md text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="body-md">Claire Mercer</span>
+          </a>
+          <span data-design-text-token="label-md" class="font-label text-label-md px-2 py-0.5 rounded-sm bg-primary-tint text-on-primary-tint">ADMIN</span>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <!-- COMPONENT: button-icon -->
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="sm:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-outline bg-surface-paper text-on-surface hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Desktop Sidebar Navigation -->
+      <div class="hidden sm:flex sm:flex-col sm:justify-between sm:flex-1 sm:px-4 sm:py-5">
+        <nav aria-label="Admin primary" class="flex flex-col gap-1">
+          <a href="#top" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-tint text-on-primary-tint font-medium transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Overview</span>
+          </a>
+          <a href="../admin-experience/AdminExperience.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">work_history</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Experience</span>
+          </a>
+          <a href="../admin-techstack/AdminTechStack.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Tech Stack</span>
+          </a>
+          <a href="../admin-projects/AdminProjects.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Projects</span>
+          </a>
+          <a href="../admin-blog/AdminBlog.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">article</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Blog</span>
+          </a>
+          <a href="../admin-inquiries/AdminInquiries.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Inquiries</span>
+          </a>
+        </nav>
+
+        <div class="pt-4 border-t border-outline">
+          <a href="../home/Home.html" class="flex items-center justify-between px-3 py-2 rounded font-label text-label-md text-on-surface-muted hover:text-primary hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">View Site ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Drawer -->
+      <div id="mobile-nav-drawer" class="hidden sm:hidden bg-surface border-t border-outline">
+        <nav aria-label="Mobile admin navigation" class="px-5 py-2">
+          <!-- COMPONENT: list-interactive -->
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="divide-y divide-outline">
+            <li>
+              <a href="#top" aria-current="page" class="flex items-center min-h-[44px] px-2 text-primary font-medium">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Overview</span>
+              </a>
+            </li>
+            <li>
+              <a href="../admin-experience/AdminExperience.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Experience</span>
+              </a>
+            </li>
+            <li>
+              <a href="../admin-techstack/AdminTechStack.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Tech Stack</span>
+              </a>
+            </li>
+            <li>
+              <a href="../admin-projects/AdminProjects.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Projects</span>
+              </a>
+            </li>
+            <li>
+              <a href="../admin-blog/AdminBlog.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Blog</span>
+              </a>
+            </li>
+            <li>
+              <a href="../admin-inquiries/AdminInquiries.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Inquiries</span>
+              </a>
+            </li>
+            <li>
+              <a href="../home/Home.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md">View Site ↗</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Right Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Main Admin Workspace -->
+    <main id="top" class="flex-1 w-full max-w-[920px] mx-auto px-5 sm:px-10">
+
+      <!-- 1. Overview Header & Quick Actions -->
+      <section class="py-12 sm:py-14 flex flex-col gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div class="flex flex-col gap-2">
+            <!-- COMPONENT: typography-label-sm -->
+            <span data-component-id="typography-label-sm" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">STUDIO OVERVIEW</span>
+
+            <!-- COMPONENT: typography-headline-lg -->
+            <h1 data-component-id="typography-headline-lg" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface">Welcome back, Claire</h1>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- COMPONENT: button-primary -->
+            <button id="quick-new-post" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_square</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md font-medium">New Essay</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button id="quick-new-project" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface-paper border border-outline text-on-surface hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">New Project</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Availability Status Control -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3.5 rounded bg-surface-paper border border-outline">
+          <div class="flex items-center gap-2.5">
+            <span id="availability-dot" class="w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+            <span id="availability-text" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+              Public badge: Available for select freelance projects &amp; engineering roles
+            </span>
+          </div>
+          <button id="toggle-availability" type="button" class="self-start sm:self-auto font-label text-label-md text-primary hover:text-primary-hover underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            Pause availability
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. 4-Column Summary Metrics Strip -->
+      <section aria-label="Portfolio summary metrics" class="border-y border-outline py-6 grid grid-cols-2 sm:grid-cols-4 gap-6">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">PROJECTS</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface tabular-nums">6</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">4 Work · 1 Client · 1 Tool</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">PUBLISHED ESSAYS</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface tabular-nums">6</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">2 drafts in progress</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">UNREAD INQUIRIES</span>
+          <span id="unread-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-primary tabular-nums">3</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">2 Freelance · 1 Hiring</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">FOLLOWERS</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface tabular-nums">418</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">+19 this month</span>
+        </div>
+      </section>
+
+      <!-- 3. Recent Inquiries -->
+      <section id="inquiries" class="py-12 border-b border-outline flex flex-col gap-5">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 data-component-id="typography-label-sm" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">RECENT INQUIRIES</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Response target: 1–2 business days</span>
+        </div>
+
+        <!-- COMPONENT: list-two-line -->
+        <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-outline border-y border-outline">
+          <li class="inquiry-row py-5 -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center gap-3">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Elena Rostova</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-primary-tint text-on-primary-tint">Freelance Project</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">2026-12-14</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-[68ch] text-pretty">
+                Looking for a staff-level engineer to audit our PostgreSQL telemetry pipeline and query UI in Q1.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <button type="button" class="mark-read-btn font-label text-label-md px-3 py-1.5 rounded bg-surface-paper border border-outline text-on-surface hover:bg-surface transition-colors duration-state-change ease-state-change">Mark Read</button>
+            </div>
+          </li>
+
+          <li class="inquiry-row py-5 -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center gap-3">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Marcus Vance</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-primary-tint text-on-primary-tint">Hiring / Full-Time</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">2026-12-12</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-[68ch] text-pretty">
+                Staff Frontend Architect role on our developer observability team in Seattle—would love to chat.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <button type="button" class="mark-read-btn font-label text-label-md px-3 py-1.5 rounded bg-surface-paper border border-outline text-on-surface hover:bg-surface transition-colors duration-state-change ease-state-change">Mark Read</button>
+            </div>
+          </li>
+
+          <li class="inquiry-row py-5 -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center gap-3">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Priya Nair</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-surface-paper border border-outline text-on-surface-muted">General / Hello</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">2026-12-09</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-[68ch] text-pretty">
+                Loved your essay on replacing client caches with plain SQLite—quick question on WAL checkpoints.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <button type="button" class="mark-read-btn font-label text-label-md px-3 py-1.5 rounded bg-surface-paper border border-outline text-on-surface hover:bg-surface transition-colors duration-state-change ease-state-change">Mark Read</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 4. Content Manager (Projects & Writing Tabs) -->
+      <section id="content" class="py-12 flex flex-col gap-6">
+        <div class="flex flex-col gap-4">
+          <h2 data-component-id="typography-label-sm" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">CONTENT MANAGER</h2>
+
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Content sections" class="flex items-center gap-7 border-b border-outline">
+              <button role="tab" type="button" id="tab-projects" data-panel="panel-projects" aria-selected="true" aria-controls="panel-projects" tabindex="0" class="pb-3 -mb-px border-b-2 border-primary text-primary font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Projects (6)</span>
+              </button>
+              <button role="tab" type="button" id="tab-writing" data-panel="panel-writing" aria-selected="false" aria-controls="panel-writing" tabindex="-1" class="pb-3 -mb-px border-b-2 border-transparent text-on-surface-muted hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Writing (8)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projects Panel -->
+        <div id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
+          <ul class="divide-y divide-outline border-b border-outline">
+            <li class="py-4 -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex flex-wrap items-baseline gap-4">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted w-10 shrink-0 tabular-nums">2026</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Kestrel Telemetry Pipeline</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Work Project</span>
+              </div>
+              <div class="flex items-center gap-4 shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Published</span>
+                <a href="../project-detail/ProjectDetail.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-primary">Preview ↗</a>
+              </div>
+            </li>
+            <li class="py-4 -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex flex-wrap items-baseline gap-4">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted w-10 shrink-0 tabular-nums">2025</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Loomis Editorial CMS</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Client Project</span>
+              </div>
+              <div class="flex items-center gap-4 shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Published</span>
+                <a href="../projects/Projects.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-primary">Preview ↗</a>
+              </div>
+            </li>
+            <li class="py-4 -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex flex-wrap items-baseline gap-4">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted w-10 shrink-0 tabular-nums">2024</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Alder Design Tokens</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Personal Project</span>
+              </div>
+              <div class="flex items-center gap-4 shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Published</span>
+                <a href="../projects/Projects.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-primary">Preview ↗</a>
+              </div>
+            </li>
+            <li class="py-4 -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex flex-wrap items-baseline gap-4">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted w-10 shrink-0 tabular-nums">2021</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Vireo Accessibility Auditor</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Pro Bono Project</span>
+              </div>
+              <div class="flex items-center gap-4 shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Published</span>
+                <a href="../projects/Projects.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-primary">Preview ↗</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Writing Panel (Hidden by default) -->
+        <div id="panel-writing" role="tabpanel" aria-labelledby="tab-writing" class="hidden">
+          <ul class="divide-y divide-outline border-b border-outline">
+            <li class="py-4 -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex flex-wrap items-baseline gap-4">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted w-24 shrink-0 tabular-nums">Draft</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Zero-Downtime Postgres Partitioning Notes</span>
+              </div>
+              <div class="flex items-center gap-4 shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Draft</span>
+                <button type="button" class="edit-draft-btn font-label text-label-md text-primary hover:text-primary-hover">Edit</button>
+              </div>
+            </li>
+            <li class="py-4 -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex flex-wrap items-baseline gap-4">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted w-24 shrink-0 tabular-nums">2026-10-14</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Designing Calm Interfaces Without Drop Shadows</span>
+              </div>
+              <div class="flex items-center gap-4 shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Published</span>
+                <a href="../blog-detail/BlogDetail.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-primary">Preview ↗</a>
+              </div>
+            </li>
+            <li class="py-4 -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex flex-wrap items-baseline gap-4">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted w-24 shrink-0 tabular-nums">2026-08-03</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Why We Replaced Our Client Cache With Plain SQLite</span>
+              </div>
+              <div class="flex items-center gap-4 shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Published</span>
+                <a href="../blog/Blog.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-primary">Preview ↗</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimalist Footer -->
+    <footer class="border-t border-outline mt-16">
+      <div class="max-w-[920px] mx-auto px-5 sm:px-10 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">© 2026 Claire Mercer · Studio Admin</span>
+        <nav aria-label="Admin footer links" class="flex items-center gap-6">
+          <a href="../home/Home.html" class="font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change ease-state-change">Public Site ↗</a>
+          <a href="../projects/Projects.html" class="font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change ease-state-change">Projects</a>
+          <a href="../blog/Blog.html" class="font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change ease-state-change">Blog</a>
+        </nav>
+      </div>
+    </footer>
+
+    </div>
+
+  </div>
+
+  <!-- Toast Feedback Notification -->
+  <!-- COMPONENT: toast-success -->
+  <div id="admin-toast" role="status" aria-live="polite" data-component-id="toast-success" data-component-type="toast" data-component-variant="success" class="hidden fixed bottom-5 right-5 z-40 inline-flex items-center gap-3 px-4 py-2.5 rounded bg-on-surface text-surface">
+    <span id="admin-toast-message" data-design-text-token="label-md" class="font-label text-label-md">Action completed</span>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isOpen = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', isOpen);
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      var toastEl = document.getElementById('admin-toast');
+      var toastMsg = document.getElementById('admin-toast-message');
+      var toastTimer;
+      function showToast(msg) {
+        if (!toastEl || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.add('hidden');
+        }, 2200);
+      }
+
+      var availBtn = document.getElementById('toggle-availability');
+      var availText = document.getElementById('availability-text');
+      var availDot = document.getElementById('availability-dot');
+      var isAvailable = true;
+      if (availBtn && availText && availDot) {
+        availBtn.addEventListener('click', function () {
+          isAvailable = !isAvailable;
+          availText.textContent = isAvailable
+            ? 'Public badge: Available for select freelance projects & engineering roles'
+            : 'Public badge: Currently booked — taking inquiries for next quarter';
+          availBtn.textContent = isAvailable ? 'Pause availability' : 'Resume availability';
+          availDot.classList.toggle('bg-primary', isAvailable);
+          availDot.classList.toggle('bg-on-surface-muted', !isAvailable);
+          showToast(isAvailable ? 'Availability badge enabled' : 'Availability badge paused');
+        });
+      }
+
+      var unreadCountEl = document.getElementById('unread-count');
+      var unread = 3;
+      document.querySelectorAll('.mark-read-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.getAttribute('data-read') === 'true') return;
+          btn.setAttribute('data-read', 'true');
+          btn.textContent = 'Read ✓';
+          btn.classList.add('text-on-surface-muted');
+          if (unread > 0) {
+            unread -= 1;
+            if (unreadCountEl) unreadCountEl.textContent = String(unread);
+          }
+          showToast('Inquiry marked as read');
+        });
+      });
+
+      var tabs = document.querySelectorAll('[role="tab"][data-panel]');
+      var panels = [
+        document.getElementById('panel-projects'),
+        document.getElementById('panel-writing')
+      ];
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var targetId = tab.getAttribute('data-panel');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.setAttribute('tabindex', active ? '0' : '-1');
+            t.classList.toggle('border-primary', active);
+            t.classList.toggle('text-primary', active);
+            t.classList.toggle('font-medium', active);
+            t.classList.toggle('border-transparent', !active);
+            t.classList.toggle('text-on-surface-muted', !active);
+          });
+          panels.forEach(function (p) {
+            if (!p) return;
+            p.classList.toggle('hidden', p.id !== targetId);
+          });
+        });
+      });
+
+      var newPostBtn = document.getElementById('quick-new-post');
+      if (newPostBtn) {
+        newPostBtn.addEventListener('click', function () {
+          showToast('New essay draft created');
+        });
+      }
+      var newProjBtn = document.getElementById('quick-new-project');
+      if (newProjBtn) {
+        newProjBtn.addEventListener('click', function () {
+          showToast('New project draft created');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
