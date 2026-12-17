@@ -5,6 +5,8 @@ import Experience from '../pages/Experience'
 import TechStack from '../pages/TechStack'
 import Projects from '../pages/Projects'
 import Blog from '../pages/Blog'
+import Newsletter from '../pages/Newsletter'
+import Socials from '../pages/Socials'
 import Inquiries from '../pages/Inquiries'
 
 const routes = {
@@ -13,6 +15,8 @@ const routes = {
   '/tech-stack': { id: 'tech-stack', component: TechStack },
   '/projects': { id: 'projects', component: Projects },
   '/blog': { id: 'blog', component: Blog },
+  '/newsletter': { id: 'newsletter', component: Newsletter },
+  '/socials': { id: 'socials', component: Socials },
   '/inquiries': { id: 'inquiries', component: Inquiries },
 }
 
