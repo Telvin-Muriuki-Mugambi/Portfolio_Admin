@@ -1,22 +1,9 @@
 import { lazy, Suspense, useRef, useState } from 'react'
 import '../styles/lib/addblog.css'
 import { AdminButton, Badge, PageHeading, SectionHeading, Field, TextField } from '../components/PageElements'
+import MarkdownToolbar from '../utils/MarkdownToolbar'
 
-const MarkdownPreview = lazy(() => import('./MarkdownPreview'))
-
-const markdownTools = [
-  { label: 'H2', before: '## ', after: '\n', placeholder: 'Heading' },
-  { label: 'H3', before: '### ', after: '\n', placeholder: 'Subheading' },
-  { label: 'B', before: '**', after: '**', placeholder: 'bold text' },
-  { label: 'I', before: '*', after: '*', placeholder: 'italic text' },
-  { label: '`Code`', before: '`', after: '`', placeholder: 'code' },
-  { label: 'Code Block', before: '```\n', after: '\n```\n', placeholder: 'code' },
-  { label: 'Link', before: '[', after: '](https://example.com)', placeholder: 'link text' },
-  { label: 'List', linePrefix: '- ', placeholder: 'List item' },
-  { label: 'Blockquote', before: '> ', after: '\n', placeholder: 'Quote' },
-  { label: '+ Diagram', before: '```mermaid\n', after: '\n```\n', placeholder: 'flowchart TD\n  A[Start] --> B[End]' },
-  { label: '+ 16:9 Video', before: '[', after: '](https://www.youtube-nocookie.com/embed/VIDEO_ID)', placeholder: 'Video title' },
-]
+const MarkdownPreview = lazy(() => import('../utils/MarkdownPreview'))
 
 const recentPosts = [
   ['2026-10-14', 'Designing Calm Interfaces Without Drop Shadows', 'Design · 5 min read'],
@@ -43,28 +30,6 @@ export default function Addblog({ onNavigate, onBack }) {
     event.preventDefault()
     setNotice(isDraft ? 'Essay saved as a draft.' : `${title.trim() || 'New Essay'} is now live under Engineering.`)
     window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  function insertMarkdown(tool) {
-    const editor = editorRef.current
-    if (!editor) return
-
-    const start = editor.selectionStart
-    const end = editor.selectionEnd
-    const selectedText = editor.value.slice(start, end)
-    const content = selectedText || tool.placeholder
-    const formattedContent = tool.linePrefix
-      ? content.split('\n').map((line) => `${tool.linePrefix}${line}`).join('\n')
-      : `${tool.before}${content}${tool.after}`
-    const nextBody = `${editor.value.slice(0, start)}${formattedContent}${editor.value.slice(end)}`
-    const selectionStart = start + (tool.linePrefix ? 0 : tool.before.length)
-    const selectionEnd = selectionStart + (tool.linePrefix ? formattedContent.length : content.length)
-
-    setBody(nextBody)
-    window.requestAnimationFrame(() => {
-      editor.focus()
-      editor.setSelectionRange(selectionStart, selectionEnd)
-    })
   }
 
   const wordCount = body.trim() ? body.trim().split(/\s+/).length : 0
@@ -107,18 +72,7 @@ export default function Addblog({ onNavigate, onBack }) {
             <div><h2>Essay</h2><p>Write in a calm, focused space.</p></div>
             <span className="editor-status">Autosaved just now</span>
           </div>
-          <div className="editor-toolbar" aria-label="Formatting tools">
-            {markdownTools.map((tool) => (
-              <button
-                type="button"
-                key={tool.label}
-                onMouseDown={(event) => event.preventDefault()}
-                onClick={() => insertMarkdown(tool)}
-              >
-                {tool.label}
-              </button>
-            ))}
-          </div>
+          <MarkdownToolbar textareaRef={editorRef} onChange={setBody} />
           <div className="essay-workspace">
             <textarea
               ref={editorRef}

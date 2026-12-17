@@ -1,8 +1,9 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import '../styles/pages/newsletter.css'
 import { AdminButton, Badge, PageHeading, SectionHeading } from '../components/PageElements'
+import MarkdownToolbar from '../utils/MarkdownToolbar'
 
-const MarkdownPreview = lazy(() => import('../lib/MarkdownPreview'))
+const MarkdownPreview = lazy(() => import('../utils/MarkdownPreview'))
 
 export default function Newsletter() {
   const [subject, setSubject] = useState('')
@@ -10,6 +11,7 @@ export default function Newsletter() {
   const [body, setBody] = useState('')
   const [issues, setIssues] = useState([])
   const [notice, setNotice] = useState('')
+  const editorRef = useRef(null)
 
   function saveIssue(status) {
     const issue = {
@@ -60,15 +62,18 @@ export default function Newsletter() {
                 placeholder="A short summary shown in the inbox"
               />
             </label>
-            <label className="field newsletter-body-field">
-              <span>Newsletter copy <small>Markdown supported</small></span>
+            <div className="field newsletter-body-field">
+              <span id="newsletter-copy-label">Newsletter copy <small>Markdown supported</small></span>
+              <MarkdownToolbar textareaRef={editorRef} onChange={setBody} />
               <textarea
+                ref={editorRef}
                 value={body}
                 onChange={(event) => setBody(event.target.value)}
                 placeholder={'Write your newsletter here...\n\nUse Markdown for **emphasis**, headings, links, and lists.'}
+                aria-labelledby="newsletter-copy-label"
                 required
               />
-            </label>
+            </div>
           </div>
           <section className="newsletter-preview" aria-label="Newsletter preview">
             <h3>Reader preview</h3>
