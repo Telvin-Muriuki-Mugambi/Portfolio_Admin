@@ -1,0 +1,114 @@
+.socials-manager {
+  padding: 20px;
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.socials-manager .section-heading {
+  margin-bottom: 8px;
+}
+
+.social-link-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.social-link-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--outline);
+}
+
+.social-link-row:last-child {
+  border-bottom: 0;
+}
+
+.social-link-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.social-link-copy > a {
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.social-link-copy > a:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+.social-link-copy p {
+  margin: 0;
+  color: #4f4e48;
+  font-size: 12px;
+}
+
+.social-link-copy > span {
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--muted);
+  font: 10px 'IBM Plex Mono', monospace;
+  text-overflow: ellipsis;
+}
+
+.social-remove-button {
+  flex: 0 0 auto;
+}
+
+.social-empty-state {
+  padding: 18px 0 6px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.social-add-panel {
+  margin-top: 20px;
+}
+
+.social-add-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.social-description-field {
+  grid-column: 1 / -1;
+}
+
+.social-form-actions {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 560px) {
+  .socials-manager {
+    padding: 15px;
+  }
+
+  .social-link-row {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .social-link-copy > span {
+    max-width: calc(100vw - 120px);
+  }
+
+  .social-add-form {
+    grid-template-columns: 1fr;
+  }
+
+  .social-description-field,
+  .social-form-actions {
+    grid-column: auto;
+  }
+}

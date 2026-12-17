@@ -4,6 +4,8 @@ import WorkHistoryOutlinedIcon from '@mui/icons-material/WorkHistoryOutlined';
 import CodeOutlinedIcon from '@mui/icons-material/CodeOutlined';
 import FolderCopyOutlinedIcon from '@mui/icons-material/FolderCopyOutlined';
 import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
+import CampaignOutlinedIcon from '@mui/icons-material/CampaignOutlined';
+import ShareOutlinedIcon from '@mui/icons-material/ShareOutlined';
 import MailOutlinedIcon from '@mui/icons-material/MailOutlined';
 
 const links = [
@@ -12,6 +14,8 @@ const links = [
   { label: 'Tech Stack', path: '/tech-stack', id: 'tech-stack', Icon: CodeOutlinedIcon },
   { label: 'Projects', path: '/projects', id: 'projects', Icon: FolderCopyOutlinedIcon },
   { label: 'Blog', path: '/blog', id: 'blog', Icon: AssignmentOutlinedIcon },
+  { label: 'Newsletter', path: '/newsletter', id: 'newsletter', Icon: CampaignOutlinedIcon },
+  { label: 'Socials', path: '/socials', id: 'socials', Icon: ShareOutlinedIcon },
   { label: 'Inquiries', path: '/inquiries', id: 'inquiries', Icon: MailOutlinedIcon },
 ]
 
