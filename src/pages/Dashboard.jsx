@@ -45,7 +45,7 @@ export default function Dashboard({ onNavigate }) {
     <div className="dashboard-page page-content">
       <PageHeading
         eyebrow="STUDIO OVERVIEW"
-        title="Welcome back, Claire"
+        title="Welcome back, Muriuki"
         action={
           <div className="heading-actions">
             <AdminButton onClick={(event) => onNavigate(event, '/blog')}>＋ New Essay</AdminButton>

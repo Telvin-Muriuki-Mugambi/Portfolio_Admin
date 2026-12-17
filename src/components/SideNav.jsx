@@ -20,7 +20,7 @@ export default function SideNav({ activePage, mobileOpen, onNavigate, onClose })
     <aside className={`side-nav${mobileOpen ? ' side-nav-open' : ''}`}>
       <div className="side-nav-brand">
         <a href="/" className="brand-name" onClick={(event) => onNavigate(event, '/')}>
-          Claire Mercer
+          Telvin Muriuki
         </a>
         <span className="brand-label">ADMIN</span>
         <button className="icon-button side-nav-close" type="button" aria-label="Close navigation" onClick={onClose}>
