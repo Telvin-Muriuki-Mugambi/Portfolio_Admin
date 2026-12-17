@@ -1,6 +1,22 @@
-import { useState } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import '../styles/lib/addblog.css'
 import { AdminButton, Badge, PageHeading, SectionHeading, Field, TextField } from '../components/PageElements'
+
+const MarkdownPreview = lazy(() => import('./MarkdownPreview'))
+
+const markdownTools = [
+  { label: 'H2', before: '## ', after: '\n', placeholder: 'Heading' },
+  { label: 'H3', before: '### ', after: '\n', placeholder: 'Subheading' },
+  { label: 'B', before: '**', after: '**', placeholder: 'bold text' },
+  { label: 'I', before: '*', after: '*', placeholder: 'italic text' },
+  { label: '`Code`', before: '`', after: '`', placeholder: 'code' },
+  { label: 'Code Block', before: '```\n', after: '\n```\n', placeholder: 'code' },
+  { label: 'Link', before: '[', after: '](https://example.com)', placeholder: 'link text' },
+  { label: 'List', linePrefix: '- ', placeholder: 'List item' },
+  { label: 'Blockquote', before: '> ', after: '\n', placeholder: 'Quote' },
+  { label: '+ Diagram', before: '```mermaid\n', after: '\n```\n', placeholder: 'flowchart TD\n  A[Start] --> B[End]' },
+  { label: '+ 16:9 Video', before: '[', after: '](https://www.youtube-nocookie.com/embed/VIDEO_ID)', placeholder: 'Video title' },
+]
 
 const recentPosts = [
   ['2026-10-14', 'Designing Calm Interfaces Without Drop Shadows', 'Design · 5 min read'],
@@ -21,11 +37,34 @@ export default function Addblog({ onNavigate, onBack }) {
   const [notice, setNotice] = useState('')
   const [followers, setFollowers] = useState(true)
   const [rss, setRss] = useState(true)
+  const editorRef = useRef(null)
 
   function saveEssay(event, isDraft = false) {
     event.preventDefault()
     setNotice(isDraft ? 'Essay saved as a draft.' : `${title.trim() || 'New Essay'} is now live under Engineering.`)
     window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  function insertMarkdown(tool) {
+    const editor = editorRef.current
+    if (!editor) return
+
+    const start = editor.selectionStart
+    const end = editor.selectionEnd
+    const selectedText = editor.value.slice(start, end)
+    const content = selectedText || tool.placeholder
+    const formattedContent = tool.linePrefix
+      ? content.split('\n').map((line) => `${tool.linePrefix}${line}`).join('\n')
+      : `${tool.before}${content}${tool.after}`
+    const nextBody = `${editor.value.slice(0, start)}${formattedContent}${editor.value.slice(end)}`
+    const selectionStart = start + (tool.linePrefix ? 0 : tool.before.length)
+    const selectionEnd = selectionStart + (tool.linePrefix ? formattedContent.length : content.length)
+
+    setBody(nextBody)
+    window.requestAnimationFrame(() => {
+      editor.focus()
+      editor.setSelectionRange(selectionStart, selectionEnd)
+    })
   }
 
   const wordCount = body.trim() ? body.trim().split(/\s+/).length : 0
@@ -69,17 +108,37 @@ export default function Addblog({ onNavigate, onBack }) {
             <span className="editor-status">Autosaved just now</span>
           </div>
           <div className="editor-toolbar" aria-label="Formatting tools">
-            {['H2', 'H3', 'B', 'I', '`Code`', 'Code Block', 'Link', 'List', 'Blockquote', '+ Diagram', '+ 16:9 Video'].map((item) => (
-              <button type="button" key={item} onClick={() => setBody((current) => current ? `${current} ` : '')}>{item}</button>
+            {markdownTools.map((tool) => (
+              <button
+                type="button"
+                key={tool.label}
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => insertMarkdown(tool)}
+              >
+                {tool.label}
+              </button>
             ))}
           </div>
-          <textarea
-            className="essay-content"
-            value={body}
-            onChange={(event) => setBody(event.target.value)}
-            placeholder="Start writing your essay..."
-            aria-label="Essay content"
-          />
+          <div className="essay-workspace">
+            <textarea
+              ref={editorRef}
+              className="essay-content"
+              value={body}
+              onChange={(event) => setBody(event.target.value)}
+              placeholder="Start writing your essay in Markdown..."
+              aria-label="Essay content in Markdown"
+            />
+            <section className="essay-preview" aria-label="Markdown preview">
+              <h3 className="preview-title">Preview</h3>
+              {body.trim() ? (
+                <Suspense fallback={<p className="preview-placeholder">Rendering preview...</p>}>
+                  <MarkdownPreview markdown={body} />
+                </Suspense>
+              ) : (
+                <p className="preview-placeholder">Your formatted essay will appear here as you write.</p>
+              )}
+            </section>
+          </div>
           <div className="editor-meta">
             <span>{wordCount} words · {Math.max(1, Math.ceil(wordCount / 220))} min read</span>
           </div>
