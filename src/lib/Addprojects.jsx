@@ -91,6 +91,16 @@ export default function Addprojects({ onNavigate, onBack }) {
         </section>
 
         <section className="panel editor-section">
+          <SectionHeading title="Testimonial" detail="Optional · Client or collaborator feedback" />
+          <div className="form-grid">
+            <TextField className="field-span" label="Testimonial" rows="4" placeholder="Add the client's or collaborator's words..." />
+            <Field label="Person's Name" placeholder="e.g. Alex Morgan" />
+            <Field label="Role / Title" placeholder="e.g. Head of Product" />
+            <Field className="field-span" label="Company / Organization" placeholder="e.g. Northstar Labs" />
+          </div>
+        </section>
+
+        <section className="panel editor-section">
           <SectionHeading title="Curated Media Slots" detail="Step 3 of 3 · 820px framed" />
           <div className="media-slots">
             <label className="upload-slot">
