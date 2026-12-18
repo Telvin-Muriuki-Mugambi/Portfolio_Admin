@@ -8,6 +8,8 @@ import Blog from '../pages/Blog'
 import Newsletter from '../pages/Newsletter'
 import Socials from '../pages/Socials'
 import Inquiries from '../pages/Inquiries'
+import Login from '../pages/Login'
+import { useAuth } from '../context/useAuth'
 
 const routes = {
   '/': { id: 'dashboard', component: Dashboard },
@@ -27,6 +29,8 @@ function getRoute() {
 export default function Navigation() {
   const [route, setRoute] = useState(getRoute)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
+  const [logoutError, setLogoutError] = useState('')
+  const { user, isLoading, initializationError, logout } = useAuth()
   const Page = route.component
 
   useEffect(() => {
@@ -34,6 +38,40 @@ export default function Navigation() {
     window.addEventListener('popstate', handlePopState)
     return () => window.removeEventListener('popstate', handlePopState)
   }, [])
+
+  useEffect(() => {
+    if (isLoading) return
+    if (!user && window.location.pathname !== '/login') {
+      window.history.replaceState({}, '', '/login')
+    } else if (user && window.location.pathname === '/login') {
+      window.history.replaceState({}, '', '/')
+    }
+  }, [isLoading, user])
+
+  async function handleLogout() {
+    setLogoutError('')
+    try {
+      await logout()
+    } catch (error) {
+      setLogoutError(error.message || 'Unable to sign out. Please try again.')
+    }
+  }
+
+  if (isLoading) {
+    return <main className="auth-loading" role="status">Checking your session…</main>
+  }
+
+  if (!user) {
+    return (
+      <Login
+        onAuthenticated={() => {
+          window.history.replaceState({}, '', '/')
+          setRoute(getRoute())
+        }}
+        initializationError={initializationError}
+      />
+    )
+  }
 
   function navigate(event, path) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -51,6 +89,8 @@ export default function Navigation() {
         mobileOpen={mobileNavOpen}
         onNavigate={navigate}
         onClose={() => setMobileNavOpen(false)}
+        onLogout={handleLogout}
+        logoutError={logoutError}
       />
       {mobileNavOpen && (
         <button

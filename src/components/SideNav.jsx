@@ -19,7 +19,7 @@ const links = [
   { label: 'Inquiries', path: '/inquiries', id: 'inquiries', Icon: MailOutlinedIcon },
 ]
 
-export default function SideNav({ activePage, mobileOpen, onNavigate, onClose }) {
+export default function SideNav({ activePage, mobileOpen, onNavigate, onClose, onLogout, logoutError }) {
   return (
     <aside className={`side-nav${mobileOpen ? ' side-nav-open' : ''}`}>
       <div className="side-nav-brand">
@@ -46,10 +46,12 @@ export default function SideNav({ activePage, mobileOpen, onNavigate, onClose })
           </a>
         ))}
       </nav>
-      <a className="view-site-link" href="/">
+      <a className="view-site-link" href="https://telvin-muriuki-mugambi.github.io/Muriuki_Telvin_Davis_Mugambi_Portfolio/">
         <span>View Site</span>
         <span aria-hidden="true">↗</span>
       </a>
+      {logoutError && <p className="side-nav-error" role="alert">{logoutError}</p>}
+      <button className="side-nav-logout" type="button" onClick={onLogout}>Sign out</button>
     </aside>
   )
 }
