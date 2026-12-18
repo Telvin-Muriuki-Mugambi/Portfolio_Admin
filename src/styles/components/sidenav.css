@@ -99,6 +99,29 @@
   color: var(--primary-hover);
 }
 
+.side-nav-logout {
+  width: 100%;
+  padding: 11px 12px 0;
+  border: 0;
+  border-top: 1px solid var(--outline);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.side-nav-logout:hover {
+  color: var(--ink);
+}
+
+.side-nav-error {
+  margin: 0 0 10px;
+  color: #a23d32;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
 .icon-button {
   width: 36px;
   height: 36px;
