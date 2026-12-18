@@ -1,0 +1,13 @@
+.content-index .content-row {
+  grid-template-columns: 90px minmax(0, 1fr) auto;
+}
+
+@media (max-width: 560px) {
+  .content-index .content-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .content-index .content-date {
+    grid-column: 1 / -1;
+  }
+}

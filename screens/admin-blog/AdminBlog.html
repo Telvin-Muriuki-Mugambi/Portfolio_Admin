@@ -1,0 +1,693 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Writing Studio — Admin — Claire Mercer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="11d5888c914e0449===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B6978',
+        'on-primary': '#F5F4F0',
+        'primary-hover': '#2C515D',
+        'primary-tint': '#E6EEF0',
+        'on-primary-tint': '#2C515D',
+        'surface': '#F5F4F0',
+        'on-surface': '#262624',
+        'surface-paper': '#FAF9F6',
+        'surface-hover': '#ECEAE4',
+        'on-surface-muted': '#666560',
+        'outline': '#E2E0D8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'section-lg': '64px',
+        'hero': '80px',
+        'page-margin-mobile': '20px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['42px', { lineHeight: '49px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '35px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '35px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.9px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'toast-dismiss': '2200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'toast-dismiss': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'toast-dismiss': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-tint selection:text-on-primary-tint">
+  <div class="min-h-screen flex flex-col sm:flex-row">
+
+    <!-- Left Admin Navigation Sidebar -->
+    <aside class="bg-surface-paper border-b sm:border-b-0 sm:border-r border-outline sm:w-60 sm:shrink-0 sm:min-h-screen flex flex-col">
+      <div class="px-5 sm:px-6 h-16 sm:h-auto sm:pt-7 sm:pb-5 flex items-center justify-between sm:border-b sm:border-outline">
+        <div class="flex items-center gap-2.5">
+          <a href="../admin-dashboard/AdminDashboard.html" class="font-headline font-semibold text-body-md text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="body-md">Claire Mercer</span>
+          </a>
+          <span data-design-text-token="label-md" class="font-label text-label-md px-2 py-0.5 rounded-sm bg-primary-tint text-on-primary-tint">ADMIN</span>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <!-- COMPONENT: button-icon -->
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="sm:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-outline bg-surface-paper text-on-surface hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Desktop Sidebar Navigation -->
+      <div class="hidden sm:flex sm:flex-col sm:justify-between sm:flex-1 sm:px-4 sm:py-5">
+        <nav aria-label="Admin primary" class="flex flex-col gap-1">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Overview</span>
+          </a>
+          <a href="../admin-experience/AdminExperience.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">work_history</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Experience</span>
+          </a>
+          <a href="../admin-techstack/AdminTechStack.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Tech Stack</span>
+          </a>
+          <a href="../admin-projects/AdminProjects.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Projects</span>
+          </a>
+          <a href="#top" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-tint text-on-primary-tint font-medium transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">article</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Blog</span>
+          </a>
+          <a href="../admin-inquiries/AdminInquiries.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Inquiries</span>
+          </a>
+        </nav>
+
+        <div class="pt-4 border-t border-outline">
+          <a href="../home/Home.html" class="flex items-center justify-between px-3 py-2 rounded font-label text-label-md text-on-surface-muted hover:text-primary hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">View Site ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Drawer -->
+      <div id="mobile-nav-drawer" class="hidden sm:hidden bg-surface border-t border-outline">
+        <nav aria-label="Mobile admin navigation" class="px-5 py-2">
+          <!-- COMPONENT: list-interactive -->
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="divide-y divide-outline">
+            <li>
+              <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Overview</span>
+              </a>
+            </li>
+            <li>
+              <a href="../admin-experience/AdminExperience.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Experience</span>
+              </a>
+            </li>
+            <li>
+              <a href="../admin-techstack/AdminTechStack.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Tech Stack</span>
+              </a>
+            </li>
+            <li>
+              <a href="../admin-projects/AdminProjects.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Projects</span>
+              </a>
+            </li>
+            <li>
+              <a href="#top" aria-current="page" class="flex items-center min-h-[44px] px-2 text-primary font-medium">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Blog</span>
+              </a>
+            </li>
+            <li>
+              <a href="../admin-inquiries/AdminInquiries.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Inquiries</span>
+              </a>
+            </li>
+            <li>
+              <a href="../home/Home.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md">View Site ↗</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Right Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Main Writing Studio Workspace -->
+    <main id="top" class="flex-1 w-full max-w-[920px] mx-auto px-5 sm:px-10">
+
+      <!-- 1. Page Header -->
+      <section class="pt-12 sm:pt-14 pb-8 border-b border-outline flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div class="flex flex-col gap-2">
+          <!-- COMPONENT: typography-label-sm -->
+          <span data-component-id="typography-label-sm" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">WRITING STUDIO</span>
+
+          <!-- COMPONENT: typography-headline-lg -->
+          <h1 data-component-id="typography-headline-lg" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface">Write &amp; Publish Essay</h1>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-[60ch]">
+            Draft distraction-free essays, estimate reading time, and notify your 418 followers on publish.
+          </p>
+        </div>
+
+        <a href="../blog/Blog.html" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded bg-surface-paper border border-outline text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">View Blog Index ↗</span>
+        </a>
+      </section>
+
+      <!-- Publish Confirmation Banner (Hidden until published) -->
+      <section id="publish-confirmation" class="hidden mt-8 p-5 rounded bg-surface-paper border border-outline border-l-2 border-l-primary flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">PUBLISHED</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+            <span id="published-essay-title" class="font-medium">New Essay</span> is now live under <span id="published-essay-topic" class="font-label text-label-md text-primary">Engineering</span>.
+          </p>
+        </div>
+        <div class="flex items-center gap-4 shrink-0">
+          <a href="../blog-detail/BlogDetail.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:text-primary-hover">Preview Article ↗</a>
+          <button id="write-another-btn" type="button" class="font-label text-label-md text-on-surface-muted hover:text-on-surface underline underline-offset-4">Write another</button>
+        </div>
+      </section>
+
+      <!-- 2. Essay Composer Form -->
+      <form id="essay-form" class="py-10 flex flex-col gap-8">
+
+        <!-- Metadata Card -->
+        <section class="p-5 sm:p-7 rounded bg-surface-paper border border-outline flex flex-col gap-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Article Title</span>
+              <input id="essay-title-input" type="text" required placeholder="e.g. Zero-Downtime Postgres Partitioning Notes" class="w-full px-3.5 py-2.5 rounded bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">URL Slug</span>
+              <input id="essay-slug-input" type="text" required placeholder="/blog/zero-downtime-postgres-partitioning" class="w-full px-3.5 py-2.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+            <!-- Topic Selector Pills -->
+            <div class="sm:col-span-2 flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Topic</span>
+              <div class="flex flex-wrap items-center gap-2.5" role="radiogroup" aria-label="Essay topic">
+                <button type="button" role="radio" aria-checked="true" data-topic="Engineering" class="topic-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary bg-primary-tint text-on-primary-tint font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span>Engineering</span>
+                </button>
+                <button type="button" role="radio" aria-checked="false" data-topic="Design" class="topic-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-outline bg-surface text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span>Design</span>
+                </button>
+                <button type="button" role="radio" aria-checked="false" data-topic="Notes" class="topic-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-outline bg-surface text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span>Notes</span>
+                </button>
+              </div>
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Publish Date</span>
+              <input id="essay-date-input" type="text" value="2026-12-16" class="w-full px-3.5 py-2 rounded bg-surface border border-outline font-label text-label-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">1–2 Line Excerpt (Blog Index Summary)</span>
+            <input id="essay-excerpt-input" type="text" required placeholder="Practical steps for migrating live tables to partitioned storage without locking customer writes." class="w-full px-3.5 py-2.5 rounded bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+          </label>
+        </section>
+
+        <!-- Body Editor Card -->
+        <section class="p-5 sm:p-7 rounded bg-surface-paper border border-outline flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline">
+            <div class="flex flex-wrap items-center gap-1.5" role="toolbar" aria-label="Markdown formatting and media tools">
+              <button type="button" title="Heading 2" aria-label="Insert Heading 2" data-snippet="
+## Section Heading
+" class="snippet-btn font-label text-label-md px-2.5 py-1 rounded bg-surface border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">H2</button>
+              <button type="button" title="Heading 3" aria-label="Insert Heading 3" data-snippet="
+### Subsection
+" class="snippet-btn font-label text-label-md px-2.5 py-1 rounded bg-surface border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">H3</button>
+              <button type="button" title="Bold" aria-label="Bold" data-wrap-before="**" data-wrap-after="**" data-placeholder="bold text" class="wrap-btn font-label text-label-md px-2.5 py-1 rounded bg-surface border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change"><strong>B</strong></button>
+              <button type="button" title="Italic" aria-label="Italic" data-wrap-before="*" data-wrap-after="*" data-placeholder="italic text" class="wrap-btn font-label text-label-md px-2.5 py-1 rounded bg-surface border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change"><em>I</em></button>
+              <button type="button" title="Inline Code" aria-label="Inline Code" data-wrap-before="`" data-wrap-after="`" data-placeholder="code" class="wrap-btn font-label text-label-md px-2.5 py-1 rounded bg-surface border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">`Code`</button>
+              <button type="button" title="Code Block" aria-label="Insert Code Block" data-snippet="
+```sql
+SELECT * FROM events WHERE created_at &gt;= NOW() - INTERVAL &#39;7 days&#39;;
+```
+" class="snippet-btn font-label text-label-md px-2.5 py-1 rounded bg-surface border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">Code Block</button>
+              <button type="button" title="Link" aria-label="Insert Link" data-wrap-before="[" data-wrap-after="](https://)" data-placeholder="link text" class="wrap-btn font-label text-label-md px-2.5 py-1 rounded bg-surface border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">Link</button>
+              <button type="button" title="Bulleted List" aria-label="Insert Bulleted List" data-snippet="
+- List item
+" class="snippet-btn font-label text-label-md px-2.5 py-1 rounded bg-surface border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">List</button>
+
+              <span class="hidden sm:inline-block w-px h-5 bg-outline mx-1" aria-hidden="true"></span>
+
+              <button type="button" title="Blockquote" aria-label="Insert Blockquote" data-snippet="
+&gt; Key insight or takeaway callout.
+" class="snippet-btn font-label text-label-md px-2.5 py-1 rounded bg-surface border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">Blockquote</button>
+              <button type="button" title="Add Diagram" aria-label="Insert Diagram" data-snippet="
+![Fig 1. Architecture diagram](diagram.svg)
+" class="snippet-btn font-label text-label-md px-3 py-1 rounded-full bg-surface border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">+ Diagram</button>
+              <button type="button" title="Add 16:9 Video" aria-label="Insert 16:9 Video" data-snippet="
+[Video 1. 16:9 Demo Embed](demo.mp4)
+" class="snippet-btn font-label text-label-md px-3 py-1 rounded-full bg-surface border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">+ 16:9 Video</button>
+            </div>
+            <span id="reading-time-indicator" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">0 words · 1 min read</span>
+          </div>
+
+          <textarea id="essay-body-input" rows="12" required placeholder="Write your essay in Markdown. Prose is constrained to 68ch on the public reader while diagrams and 16:9 videos expand to 820px..." class="w-full px-4 py-3 rounded bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none resize-y"></textarea>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 pt-1">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Notify 418 followers by email</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Include in RSS feed</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Related Content (Linked Projects & Blogs) -->
+        <section class="p-5 sm:p-7 rounded bg-surface-paper border border-outline flex flex-col gap-6">
+          <div class="flex items-baseline justify-between gap-4 pb-3 border-b border-outline">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Related Content</h2>
+            <span id="related-total-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">3 linked</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Linked Projects -->
+            <div class="flex flex-col gap-3">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">LINKED PROJECTS</span>
+              <ul id="linked-projects-list" class="divide-y divide-outline border-y border-outline">
+                <li class="linked-item py-2.5 flex items-center justify-between gap-3" data-title="Kestrel Telemetry Pipeline">
+                  <div class="min-w-0 flex flex-col">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Kestrel Telemetry Pipeline</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Work Project · 2026</span>
+                  </div>
+                  <button type="button" aria-label="Unlink Kestrel Telemetry Pipeline" class="unlink-btn shrink-0 font-label text-label-md text-on-surface-muted hover:text-primary px-1.5 py-1">×</button>
+                </li>
+              </ul>
+
+              <div class="flex items-center gap-2 pt-1">
+                <select id="add-project-select" aria-label="Select project to link" class="flex-1 min-w-0 px-3 py-2 rounded bg-surface border border-outline font-label text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  <option value="Loomis Editorial CMS|Client Project · 2025">Loomis Editorial CMS</option>
+                  <option value="Alder Design Tokens|Personal Project · 2024">Alder Design Tokens</option>
+                  <option value="Vireo Accessibility Auditor|Pro Bono Project · 2021">Vireo Accessibility Auditor</option>
+                  <option value="Northwind Query Console|Work Project · 2024">Northwind Query Console</option>
+                </select>
+                <button type="button" id="add-project-link-btn" class="shrink-0 font-label text-label-md px-3 py-2 rounded bg-surface border border-outline text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">+ Link</button>
+              </div>
+            </div>
+
+            <!-- Linked Blogs -->
+            <div class="flex flex-col gap-3">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">LINKED BLOGS</span>
+              <ul id="linked-blogs-list" class="divide-y divide-outline border-y border-outline">
+                <li class="linked-item py-2.5 flex items-center justify-between gap-3" data-title="Designing Calm Interfaces Without Drop Shadows">
+                  <div class="min-w-0 flex flex-col">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Designing Calm Interfaces Without Drop Shadows</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Design · 5 min read</span>
+                  </div>
+                  <button type="button" aria-label="Unlink Designing Calm Interfaces Without Drop Shadows" class="unlink-btn shrink-0 font-label text-label-md text-on-surface-muted hover:text-primary px-1.5 py-1">×</button>
+                </li>
+                <li class="linked-item py-2.5 flex items-center justify-between gap-3" data-title="Why We Replaced Our Client Cache With Plain SQLite">
+                  <div class="min-w-0 flex flex-col">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Why We Replaced Our Client Cache With Plain SQLite</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Engineering · 7 min read</span>
+                  </div>
+                  <button type="button" aria-label="Unlink Why We Replaced Our Client Cache With Plain SQLite" class="unlink-btn shrink-0 font-label text-label-md text-on-surface-muted hover:text-primary px-1.5 py-1">×</button>
+                </li>
+              </ul>
+
+              <div class="flex items-center gap-2 pt-1">
+                <select id="add-blog-select" aria-label="Select blog post to link" class="flex-1 min-w-0 px-3 py-2 rounded bg-surface border border-outline font-label text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  <option value="Notes on Reading Measure and Line Height|Notes · 4 min read">Notes on Reading Measure and Line Height</option>
+                  <option value="Zero-Downtime Postgres Partitioning Notes|Engineering · Draft">Zero-Downtime Postgres Partitioning Notes</option>
+                  <option value="Composing Accessible Tab Bars in Vanilla JS|Engineering · 6 min read">Composing Accessible Tab Bars in Vanilla JS</option>
+                </select>
+                <button type="button" id="add-blog-link-btn" class="shrink-0 font-label text-label-md px-3 py-2 rounded bg-surface border border-outline text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">+ Link</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Publish Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- COMPONENT: button-primary -->
+            <button id="publish-essay-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md font-medium">Publish Essay</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button id="save-draft-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-4 py-2.5 rounded bg-surface-paper border border-outline text-on-surface hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Save as Draft</span>
+            </button>
+          </div>
+
+          <button type="reset" class="font-label text-label-md text-on-surface-muted hover:text-on-surface underline underline-offset-4">
+            Clear editor
+          </button>
+        </div>
+      </form>
+
+      <!-- 3. Drafts & Recent Posts -->
+      <section class="py-10 border-t border-outline flex flex-col gap-5">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 data-component-id="typography-label-sm" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">DRAFTS &amp; RECENT POSTS</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Click a draft to load into editor</span>
+        </div>
+
+        <ul class="divide-y divide-outline border-y border-outline">
+          <li class="py-4 -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex flex-wrap items-baseline gap-4">
+              <span data-design-text-token="label-md" class="font-label text-label-md px-2 py-0.5 rounded-sm bg-primary-tint text-on-primary-tint">Draft</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Zero-Downtime Postgres Partitioning Notes</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Engineering</span>
+            </div>
+            <button type="button" class="load-draft-btn self-start sm:self-auto font-label text-label-md text-primary hover:text-primary-hover" data-title="Zero-Downtime Postgres Partitioning Notes" data-excerpt="Practical steps for migrating live tables to partitioned storage without locking customer writes.">Load Draft</button>
+          </li>
+
+          <li class="py-4 -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex flex-wrap items-baseline gap-4">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted w-24 shrink-0 tabular-nums">2026-10-14</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Designing Calm Interfaces Without Drop Shadows</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Design · 5 min read</span>
+            </div>
+            <a href="../blog-detail/BlogDetail.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-primary shrink-0">Preview ↗</a>
+          </li>
+
+          <li class="py-4 -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex flex-wrap items-baseline gap-4">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted w-24 shrink-0 tabular-nums">2026-08-03</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Why We Replaced Our Client Cache With Plain SQLite</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Engineering · 7 min read</span>
+            </div>
+            <a href="../blog/Blog.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-primary shrink-0">Preview ↗</a>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Minimalist Footer -->
+    <footer class="border-t border-outline mt-12">
+      <div class="max-w-[920px] mx-auto px-5 sm:px-10 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">© 2026 Claire Mercer · Studio Admin</span>
+        <nav aria-label="Admin footer links" class="flex items-center gap-6">
+          <a href="../home/Home.html" class="font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change ease-state-change">Public Site ↗</a>
+          <a href="../projects/Projects.html" class="font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change ease-state-change">Projects</a>
+          <a href="../blog/Blog.html" class="font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change ease-state-change">Blog</a>
+        </nav>
+      </div>
+    </footer>
+
+    </div>
+
+  </div>
+
+  <!-- Toast Feedback Notification -->
+  <!-- COMPONENT: toast-success -->
+  <div id="blog-admin-toast" role="status" aria-live="polite" data-component-id="toast-success" data-component-type="toast" data-component-variant="success" class="hidden fixed bottom-5 right-5 z-40 inline-flex items-center gap-3 px-4 py-2.5 rounded bg-on-surface text-surface">
+    <span id="blog-admin-toast-message" data-design-text-token="label-md" class="font-label text-label-md">Essay published</span>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isOpen = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', isOpen);
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      var toastEl = document.getElementById('blog-admin-toast');
+      var toastMsg = document.getElementById('blog-admin-toast-message');
+      var toastTimer;
+      function showToast(msg) {
+        if (!toastEl || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.add('hidden');
+        }, 2200);
+      }
+
+      var titleInput = document.getElementById('essay-title-input');
+      var slugInput = document.getElementById('essay-slug-input');
+      var excerptInput = document.getElementById('essay-excerpt-input');
+      var bodyInput = document.getElementById('essay-body-input');
+      var readingIndicator = document.getElementById('reading-time-indicator');
+
+      function updateSlug(val) {
+        if (!slugInput) return;
+        var slug = val.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        slugInput.value = slug ? '/blog/' + slug : '';
+      }
+
+      if (titleInput) {
+        titleInput.addEventListener('input', function () {
+          updateSlug(titleInput.value);
+        });
+      }
+
+      function updateReadingTime() {
+        if (!bodyInput || !readingIndicator) return;
+        var text = bodyInput.value.trim();
+        var words = text ? text.split(/\s+/).length : 0;
+        var mins = Math.max(1, Math.ceil(words / 220));
+        readingIndicator.textContent = words + (words === 1 ? ' word' : ' words') + ' · ' + mins + ' min read';
+      }
+
+      if (bodyInput) {
+        bodyInput.addEventListener('input', updateReadingTime);
+      }
+
+      document.querySelectorAll('.snippet-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!bodyInput) return;
+          var snippet = btn.getAttribute('data-snippet') || '';
+          var start = bodyInput.selectionStart;
+          var end = bodyInput.selectionEnd;
+          if (typeof start === 'number' && typeof end === 'number') {
+            var val = bodyInput.value;
+            bodyInput.value = val.slice(0, start) + snippet + val.slice(end);
+            bodyInput.selectionStart = bodyInput.selectionEnd = start + snippet.length;
+          } else {
+            bodyInput.value += snippet;
+          }
+          updateReadingTime();
+          bodyInput.focus();
+        });
+      });
+
+      document.querySelectorAll('.wrap-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!bodyInput) return;
+          var before = btn.getAttribute('data-wrap-before') || '';
+          var after = btn.getAttribute('data-wrap-after') || '';
+          var placeholder = btn.getAttribute('data-placeholder') || '';
+          var start = typeof bodyInput.selectionStart === 'number' ? bodyInput.selectionStart : bodyInput.value.length;
+          var end = typeof bodyInput.selectionEnd === 'number' ? bodyInput.selectionEnd : bodyInput.value.length;
+          var selected = bodyInput.value.slice(start, end) || placeholder;
+          var val = bodyInput.value;
+          bodyInput.value = val.slice(0, start) + before + selected + after + val.slice(end);
+          bodyInput.selectionStart = start + before.length;
+          bodyInput.selectionEnd = start + before.length + selected.length;
+          updateReadingTime();
+          bodyInput.focus();
+        });
+      });
+
+      var selectedTopic = 'Engineering';
+      var pills = document.querySelectorAll('.topic-pill');
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          selectedTopic = pill.getAttribute('data-topic') || 'Engineering';
+          pills.forEach(function (p) {
+            var active = p === pill;
+            p.setAttribute('aria-checked', String(active));
+            p.classList.toggle('border-primary', active);
+            p.classList.toggle('bg-primary-tint', active);
+            p.classList.toggle('text-on-primary-tint', active);
+            p.classList.toggle('border-outline', !active);
+            p.classList.toggle('bg-surface', !active);
+            p.classList.toggle('text-on-surface-muted', !active);
+          });
+        });
+      });
+
+      document.querySelectorAll('.load-draft-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var t = btn.getAttribute('data-title') || '';
+          var ex = btn.getAttribute('data-excerpt') || '';
+          if (titleInput) {
+            titleInput.value = t;
+            updateSlug(t);
+          }
+          if (excerptInput) excerptInput.value = ex;
+          if (bodyInput) {
+            bodyInput.value = '## Context\n\nWhen tables grow past 50M rows, vacuum and index maintenance begin competing with live customer reads.\n\n> Partitioning lets us drop expired data in milliseconds instead of running expensive deletes.';
+            updateReadingTime();
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          showToast('Draft loaded into editor');
+        });
+      });
+
+      var form = document.getElementById('essay-form');
+      var confirmation = document.getElementById('publish-confirmation');
+      var pubTitle = document.getElementById('published-essay-title');
+      var pubTopic = document.getElementById('published-essay-topic');
+      var writeAnother = document.getElementById('write-another-btn');
+
+      if (form && confirmation && pubTitle && pubTopic) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          pubTitle.textContent = (titleInput && titleInput.value.trim()) || 'New Essay';
+          pubTopic.textContent = selectedTopic;
+          confirmation.classList.remove('hidden');
+          showToast('Essay published & queued for followers');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      if (writeAnother && form && confirmation) {
+        writeAnother.addEventListener('click', function () {
+          form.reset();
+          updateReadingTime();
+          confirmation.classList.add('hidden');
+          if (titleInput) titleInput.focus();
+        });
+      }
+
+      var draftBtn = document.getElementById('save-draft-btn');
+      if (draftBtn) {
+        draftBtn.addEventListener('click', function () {
+          showToast('Saved to drafts');
+        });
+      }
+
+      var relatedTotalLabel = document.getElementById('related-total-label');
+      function updateRelatedCount() {
+        if (!relatedTotalLabel) return;
+        var count = document.querySelectorAll('.linked-item').length;
+        relatedTotalLabel.textContent = count + ' linked';
+      }
+
+      function bindUnlink(btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.closest('.linked-item');
+          if (!item) return;
+          var title = item.getAttribute('data-title') || 'item';
+          item.remove();
+          updateRelatedCount();
+          showToast('Unlinked ' + title);
+        });
+      }
+      document.querySelectorAll('.unlink-btn').forEach(bindUnlink);
+
+      function setupLinker(selectId, btnId, listId, kindLabel) {
+        var sel = document.getElementById(selectId);
+        var btn = document.getElementById(btnId);
+        var list = document.getElementById(listId);
+        if (!sel || !btn || !list) return;
+        btn.addEventListener('click', function () {
+          var parts = (sel.value || '').split('|');
+          var title = parts[0] || '';
+          var meta = parts[1] || '';
+          if (!title) return;
+          var exists = Array.prototype.some.call(list.querySelectorAll('.linked-item'), function (li) {
+            return li.getAttribute('data-title') === title;
+          });
+          if (exists) {
+            showToast(title + ' is already linked');
+            return;
+          }
+          var li = document.createElement('li');
+          li.className = 'linked-item py-2.5 flex items-center justify-between gap-3';
+          li.setAttribute('data-title', title);
+          li.innerHTML =
+            '<div class="min-w-0 flex flex-col">' +
+              '<span data-design-text-token="body-md" class="font-body text-body-md text-on-surface"></span>' +
+              '<span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted"></span>' +
+            '</div>' +
+            '<button type="button" class="unlink-btn shrink-0 font-label text-label-md text-on-surface-muted hover:text-primary px-1.5 py-1">&times;</button>';
+          var spans = li.querySelectorAll('span');
+          spans[0].textContent = title;
+          spans[1].textContent = meta;
+          var unlinkBtn = li.querySelector('.unlink-btn');
+          unlinkBtn.setAttribute('aria-label', 'Unlink ' + title);
+          bindUnlink(unlinkBtn);
+          list.appendChild(li);
+          updateRelatedCount();
+          showToast('Linked ' + kindLabel + ': ' + title);
+        });
+      }
+
+      setupLinker('add-project-select', 'add-project-link-btn', 'linked-projects-list', 'project');
+      setupLinker('add-blog-select', 'add-blog-link-btn', 'linked-blogs-list', 'blog');
+    })();
+  </script>
+
+
+</body></html>

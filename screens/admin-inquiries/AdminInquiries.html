@@ -1,0 +1,626 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inquiries — Admin — Claire Mercer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="11d5888c914e0449===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B6978',
+        'on-primary': '#F5F4F0',
+        'primary-hover': '#2C515D',
+        'primary-tint': '#E6EEF0',
+        'on-primary-tint': '#2C515D',
+        'surface': '#F5F4F0',
+        'on-surface': '#262624',
+        'surface-paper': '#FAF9F6',
+        'surface-hover': '#ECEAE4',
+        'on-surface-muted': '#666560',
+        'outline': '#E2E0D8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'section-lg': '64px',
+        'hero': '80px',
+        'page-margin-mobile': '20px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['42px', { lineHeight: '49px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '35px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '35px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.9px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'toast-dismiss': '2200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'toast-dismiss': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'toast-dismiss': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-tint selection:text-on-primary-tint">
+  <div class="min-h-screen flex flex-col sm:flex-row">
+
+    <!-- Left Admin Navigation Sidebar -->
+    <aside class="bg-surface-paper border-b sm:border-b-0 sm:border-r border-outline sm:w-60 sm:shrink-0 sm:min-h-screen flex flex-col">
+      <div class="px-5 sm:px-6 h-16 sm:h-auto sm:pt-7 sm:pb-5 flex items-center justify-between sm:border-b sm:border-outline">
+        <div class="flex items-center gap-2.5">
+          <a href="../admin-dashboard/AdminDashboard.html" class="font-headline font-semibold text-body-md text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="body-md">Claire Mercer</span>
+          </a>
+          <span data-design-text-token="label-md" class="font-label text-label-md px-2 py-0.5 rounded-sm bg-primary-tint text-on-primary-tint">ADMIN</span>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <!-- COMPONENT: button-icon -->
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="sm:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-outline bg-surface-paper text-on-surface hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Desktop Sidebar Navigation -->
+      <div class="hidden sm:flex sm:flex-col sm:justify-between sm:flex-1 sm:px-4 sm:py-5">
+        <nav aria-label="Admin primary" class="flex flex-col gap-1">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Overview</span>
+          </a>
+          <a href="../admin-experience/AdminExperience.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">work_history</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Experience</span>
+          </a>
+          <a href="../admin-techstack/AdminTechStack.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Tech Stack</span>
+          </a>
+          <a href="../admin-projects/AdminProjects.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Projects</span>
+          </a>
+          <a href="../admin-blog/AdminBlog.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">article</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Blog</span>
+          </a>
+          <a href="#top" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-tint text-on-primary-tint font-medium transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Inquiries</span>
+          </a>
+        </nav>
+
+        <div class="pt-4 border-t border-outline">
+          <a href="../home/Home.html" class="flex items-center justify-between px-3 py-2 rounded font-label text-label-md text-on-surface-muted hover:text-primary hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">View Site ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Drawer -->
+      <div id="mobile-nav-drawer" class="hidden sm:hidden bg-surface border-t border-outline">
+        <nav aria-label="Mobile admin navigation" class="px-5 py-2">
+          <!-- COMPONENT: list-interactive -->
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="divide-y divide-outline">
+            <li>
+              <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Overview</span>
+              </a>
+            </li>
+            <li>
+              <a href="../admin-experience/AdminExperience.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Experience</span>
+              </a>
+            </li>
+            <li>
+              <a href="../admin-techstack/AdminTechStack.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Tech Stack</span>
+              </a>
+            </li>
+            <li>
+              <a href="../admin-projects/AdminProjects.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Projects</span>
+              </a>
+            </li>
+            <li>
+              <a href="../admin-blog/AdminBlog.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Blog</span>
+              </a>
+            </li>
+            <li>
+              <a href="#top" aria-current="page" class="flex items-center min-h-[44px] px-2 text-primary font-medium">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Inquiries</span>
+              </a>
+            </li>
+            <li>
+              <a href="../home/Home.html" class="flex items-center min-h-[44px] px-2 text-on-surface-muted hover:text-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md">View Site ↗</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Right Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Main Inquiries Workspace -->
+    <main id="top" class="flex-1 w-full max-w-[920px] mx-auto px-5 sm:px-10">
+
+      <!-- 1. Page Header -->
+      <section class="pt-12 sm:pt-14 pb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div class="flex flex-col gap-2">
+          <!-- COMPONENT: typography-label-sm -->
+          <span data-component-id="typography-label-sm" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">INBOX</span>
+
+          <!-- COMPONENT: typography-headline-lg -->
+          <h1 data-component-id="typography-headline-lg" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface">Inquiries</h1>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-[60ch]">
+            Review incoming freelance, hiring, and reader messages, track status, and reply directly.
+          </p>
+        </div>
+
+        <a href="../contact/Contact.html" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded bg-surface-paper border border-outline text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">View Contact Page ↗</span>
+        </a>
+      </section>
+
+      <!-- 2. Summary Metrics Strip -->
+      <section aria-label="Inbox summary" class="border-y border-outline py-5 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">UNREAD</span>
+          <span id="inbox-unread-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-primary tabular-nums">3</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">RESPONSE TARGET</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface tabular-nums">1–2 days</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">PUBLIC STATUS</span>
+          <div class="flex items-center gap-2.5 pt-1">
+            <span class="w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Available for Q1</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Filter Tabs & Inbox List -->
+      <section class="py-10 flex flex-col gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-outline">
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" role="tablist" aria-label="Filter inquiries" class="flex flex-wrap items-center gap-6">
+            <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-tab pb-3 -mb-px border-b-2 border-primary text-primary font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md">All (5)</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="unread" class="filter-tab pb-3 -mb-px border-b-2 border-transparent text-on-surface-muted hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md">Unread (3)</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="freelance" class="filter-tab pb-3 -mb-px border-b-2 border-transparent text-on-surface-muted hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md">Freelance</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="hiring" class="filter-tab pb-3 -mb-px border-b-2 border-transparent text-on-surface-muted hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md">Hiring</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="general" class="filter-tab pb-3 -mb-px border-b-2 border-transparent text-on-surface-muted hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md">General</span>
+            </button>
+          </div>
+
+          <button id="mark-all-read-btn" type="button" class="self-start sm:self-auto pb-3 font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change ease-state-change">
+            Mark all read
+          </button>
+        </div>
+
+        <!-- Inquiry Rows -->
+        <!-- COMPONENT: list-two-line -->
+        <ul id="inquiry-list" data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-outline border-b border-outline">
+          <!-- Inquiry 1 -->
+          <li class="inquiry-item py-6 -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change flex flex-col gap-4" data-category="freelance" data-unread="true" data-sender="Elena Rostova" data-email="elena@kestrel-telemetry.io">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="unread-dot w-2 h-2 rounded-full bg-primary shrink-0" aria-label="Unread"></span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Elena Rostova</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-primary-tint text-on-primary-tint">Freelance Project</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">2026-12-14</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">elena@kestrel-telemetry.io</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface max-w-[68ch] text-pretty pt-1">
+                  Looking for a staff-level engineer to audit our PostgreSQL telemetry pipeline and query UI in Q1. Happy to share our current schema and latency targets.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" class="reply-toggle-btn font-label text-label-md px-3 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">Reply</button>
+                <button type="button" class="read-toggle-btn font-label text-label-md px-3 py-1.5 rounded bg-surface-paper border border-outline text-on-surface hover:bg-surface transition-colors duration-state-change ease-state-change">Mark Read</button>
+                <button type="button" class="archive-btn font-label text-label-md px-2.5 py-1.5 rounded text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">Archive</button>
+              </div>
+            </div>
+
+            <!-- Inline Reply Drawer -->
+            <form class="reply-form hidden p-4 rounded bg-surface-paper border border-outline flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">To: elena@kestrel-telemetry.io</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">DIRECT REPLY</span>
+              </div>
+              <textarea rows="3" required placeholder="Write your reply to Elena..." class="w-full px-3.5 py-2.5 rounded bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none resize-y"></textarea>
+              <div class="flex items-center gap-3">
+                <button type="submit" class="font-label text-label-md px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">Send Reply</button>
+                <button type="button" class="cancel-reply-btn font-label text-label-md px-3 py-2 text-on-surface-muted hover:text-on-surface">Cancel</button>
+              </div>
+            </form>
+          </li>
+
+          <!-- Inquiry 2 -->
+          <li class="inquiry-item py-6 -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change flex flex-col gap-4" data-category="hiring" data-unread="true" data-sender="Marcus Vance" data-email="mvance@northstar-obs.com">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="unread-dot w-2 h-2 rounded-full bg-primary shrink-0" aria-label="Unread"></span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Marcus Vance</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-primary-tint text-on-primary-tint">Hiring / Full-Time</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">2026-12-12</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">mvance@northstar-obs.com</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface max-w-[68ch] text-pretty pt-1">
+                  Staff Frontend Architect role on our developer observability team in Seattle—would love to chat about how you approach design systems and query editors.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" class="reply-toggle-btn font-label text-label-md px-3 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">Reply</button>
+                <button type="button" class="read-toggle-btn font-label text-label-md px-3 py-1.5 rounded bg-surface-paper border border-outline text-on-surface hover:bg-surface transition-colors duration-state-change ease-state-change">Mark Read</button>
+                <button type="button" class="archive-btn font-label text-label-md px-2.5 py-1.5 rounded text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">Archive</button>
+              </div>
+            </div>
+
+            <form class="reply-form hidden p-4 rounded bg-surface-paper border border-outline flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">To: mvance@northstar-obs.com</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">DIRECT REPLY</span>
+              </div>
+              <textarea rows="3" required placeholder="Write your reply to Marcus..." class="w-full px-3.5 py-2.5 rounded bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none resize-y"></textarea>
+              <div class="flex items-center gap-3">
+                <button type="submit" class="font-label text-label-md px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">Send Reply</button>
+                <button type="button" class="cancel-reply-btn font-label text-label-md px-3 py-2 text-on-surface-muted hover:text-on-surface">Cancel</button>
+              </div>
+            </form>
+          </li>
+
+          <!-- Inquiry 3 -->
+          <li class="inquiry-item py-6 -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change flex flex-col gap-4" data-category="general" data-unread="true" data-sender="Priya Nair" data-email="priya.nair@fastmail.com">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="unread-dot w-2 h-2 rounded-full bg-primary shrink-0" aria-label="Unread"></span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Priya Nair</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-surface-paper border border-outline text-on-surface-muted">General / Hello</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">2026-12-09</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">priya.nair@fastmail.com</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface max-w-[68ch] text-pretty pt-1">
+                  Loved your essay on replacing client caches with plain SQLite—quick question on WAL checkpoints when multiple tabs read concurrently.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" class="reply-toggle-btn font-label text-label-md px-3 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">Reply</button>
+                <button type="button" class="read-toggle-btn font-label text-label-md px-3 py-1.5 rounded bg-surface-paper border border-outline text-on-surface hover:bg-surface transition-colors duration-state-change ease-state-change">Mark Read</button>
+                <button type="button" class="archive-btn font-label text-label-md px-2.5 py-1.5 rounded text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">Archive</button>
+              </div>
+            </div>
+
+            <form class="reply-form hidden p-4 rounded bg-surface-paper border border-outline flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">To: priya.nair@fastmail.com</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">DIRECT REPLY</span>
+              </div>
+              <textarea rows="3" required placeholder="Write your reply to Priya..." class="w-full px-3.5 py-2.5 rounded bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none resize-y"></textarea>
+              <div class="flex items-center gap-3">
+                <button type="submit" class="font-label text-label-md px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">Send Reply</button>
+                <button type="button" class="cancel-reply-btn font-label text-label-md px-3 py-2 text-on-surface-muted hover:text-on-surface">Cancel</button>
+              </div>
+            </form>
+          </li>
+
+          <!-- Inquiry 4 -->
+          <li class="inquiry-item py-6 -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change flex flex-col gap-4" data-category="freelance" data-unread="false" data-sender="Tomasz Kowalski" data-email="tomasz@loomis-press.org">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="unread-dot hidden w-2 h-2 rounded-full bg-primary shrink-0" aria-label="Unread"></span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tomasz Kowalski</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-primary-tint text-on-primary-tint">Freelance Project</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">2026-11-28</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Replied ✓</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">tomasz@loomis-press.org</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-[68ch] text-pretty pt-1">
+                  Following up on the Loomis Editorial CMS handoff—could we book a 2-day sprint in January to add keyboard shortcuts to the table block?
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" class="reply-toggle-btn font-label text-label-md px-3 py-1.5 rounded bg-surface-paper border border-outline text-on-surface hover:bg-surface transition-colors duration-state-change ease-state-change">Reply</button>
+                <button type="button" class="read-toggle-btn font-label text-label-md px-3 py-1.5 rounded bg-surface-paper border border-outline text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">Mark Unread</button>
+                <button type="button" class="archive-btn font-label text-label-md px-2.5 py-1.5 rounded text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">Archive</button>
+              </div>
+            </div>
+
+            <form class="reply-form hidden p-4 rounded bg-surface-paper border border-outline flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">To: tomasz@loomis-press.org</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">DIRECT REPLY</span>
+              </div>
+              <textarea rows="3" required placeholder="Write a follow-up to Tomasz..." class="w-full px-3.5 py-2.5 rounded bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none resize-y"></textarea>
+              <div class="flex items-center gap-3">
+                <button type="submit" class="font-label text-label-md px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">Send Reply</button>
+                <button type="button" class="cancel-reply-btn font-label text-label-md px-3 py-2 text-on-surface-muted hover:text-on-surface">Cancel</button>
+              </div>
+            </form>
+          </li>
+
+          <!-- Inquiry 5 -->
+          <li class="inquiry-item py-6 -mx-3 px-3 rounded hover:bg-surface-hover transition-colors duration-state-change ease-state-change flex flex-col gap-4" data-category="general" data-unread="false" data-sender="Hannah Chen" data-email="hannah@civic-a11y.org">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="unread-dot hidden w-2 h-2 rounded-full bg-primary shrink-0" aria-label="Unread"></span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Hannah Chen</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-surface-paper border border-outline text-on-surface-muted">General / Hello</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">2026-11-19</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Replied ✓</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">hannah@civic-a11y.org</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-[68ch] text-pretty pt-1">
+                  Thank you for open-sourcing the Vireo Accessibility Auditor ruleset. Our volunteer team is using it across three municipal sites.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" class="reply-toggle-btn font-label text-label-md px-3 py-1.5 rounded bg-surface-paper border border-outline text-on-surface hover:bg-surface transition-colors duration-state-change ease-state-change">Reply</button>
+                <button type="button" class="read-toggle-btn font-label text-label-md px-3 py-1.5 rounded bg-surface-paper border border-outline text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">Mark Unread</button>
+                <button type="button" class="archive-btn font-label text-label-md px-2.5 py-1.5 rounded text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">Archive</button>
+              </div>
+            </div>
+
+            <form class="reply-form hidden p-4 rounded bg-surface-paper border border-outline flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">To: hannah@civic-a11y.org</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">DIRECT REPLY</span>
+              </div>
+              <textarea rows="3" required placeholder="Write a follow-up to Hannah..." class="w-full px-3.5 py-2.5 rounded bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none resize-y"></textarea>
+              <div class="flex items-center gap-3">
+                <button type="submit" class="font-label text-label-md px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">Send Reply</button>
+                <button type="button" class="cancel-reply-btn font-label text-label-md px-3 py-2 text-on-surface-muted hover:text-on-surface">Cancel</button>
+              </div>
+            </form>
+          </li>
+        </ul>
+
+        <!-- Empty State (shown when a filter has 0 items) -->
+        <div id="inbox-empty-state" class="hidden py-12 text-center flex flex-col items-center gap-2">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">All caught up</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">No inquiries match this filter right now.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimalist Footer -->
+    <footer class="border-t border-outline mt-12">
+      <div class="max-w-[920px] mx-auto px-5 sm:px-10 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">© 2026 Claire Mercer · Studio Admin</span>
+        <nav aria-label="Admin footer links" class="flex items-center gap-6">
+          <a href="../home/Home.html" class="font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change ease-state-change">Public Site ↗</a>
+          <a href="../projects/Projects.html" class="font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change ease-state-change">Projects</a>
+          <a href="../blog/Blog.html" class="font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change ease-state-change">Blog</a>
+        </nav>
+      </div>
+    </footer>
+
+    </div>
+
+  </div>
+
+  <!-- Toast Feedback Notification -->
+  <!-- COMPONENT: toast-success -->
+  <div id="inquiries-toast" role="status" aria-live="polite" data-component-id="toast-success" data-component-type="toast" data-component-variant="success" class="hidden fixed bottom-5 right-5 z-40 inline-flex items-center gap-3 px-4 py-2.5 rounded bg-on-surface text-surface">
+    <span id="inquiries-toast-message" data-design-text-token="label-md" class="font-label text-label-md">Action completed</span>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isOpen = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', isOpen);
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      var toastEl = document.getElementById('inquiries-toast');
+      var toastMsg = document.getElementById('inquiries-toast-message');
+      var toastTimer;
+      function showToast(msg) {
+        if (!toastEl || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.add('hidden');
+        }, 2200);
+      }
+
+      var activeFilter = 'all';
+      var unreadCountEl = document.getElementById('inbox-unread-count');
+      var emptyState = document.getElementById('inbox-empty-state');
+      var tabs = document.querySelectorAll('.filter-tab');
+
+      function refreshCountsAndFilter() {
+        var items = document.querySelectorAll('.inquiry-item');
+        var unreadTotal = 0;
+        var visibleCount = 0;
+        var totalCount = items.length;
+
+        items.forEach(function (item) {
+          var isUnread = item.getAttribute('data-unread') === 'true';
+          var cat = item.getAttribute('data-category');
+          if (isUnread) unreadTotal++;
+
+          var matches =
+            activeFilter === 'all' ||
+            (activeFilter === 'unread' && isUnread) ||
+            activeFilter === cat;
+
+          item.classList.toggle('hidden', !matches);
+          if (matches) visibleCount++;
+        });
+
+        if (unreadCountEl) unreadCountEl.textContent = String(unreadTotal);
+        if (emptyState) emptyState.classList.toggle('hidden', visibleCount > 0);
+
+        tabs.forEach(function (t) {
+          var f = t.getAttribute('data-filter');
+          var span = t.querySelector('span');
+          if (f === 'all' && span) span.textContent = 'All (' + totalCount + ')';
+          if (f === 'unread' && span) span.textContent = 'Unread (' + unreadTotal + ')';
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeFilter = tab.getAttribute('data-filter') || 'all';
+          tabs.forEach(function (t) {
+            var isSelected = t === tab;
+            t.setAttribute('aria-selected', String(isSelected));
+            t.classList.toggle('border-primary', isSelected);
+            t.classList.toggle('text-primary', isSelected);
+            t.classList.toggle('font-medium', isSelected);
+            t.classList.toggle('border-transparent', !isSelected);
+            t.classList.toggle('text-on-surface-muted', !isSelected);
+          });
+          refreshCountsAndFilter();
+        });
+      });
+
+      document.querySelectorAll('.inquiry-item').forEach(function (item) {
+        var readBtn = item.querySelector('.read-toggle-btn');
+        var dot = item.querySelector('.unread-dot');
+        var replyToggle = item.querySelector('.reply-toggle-btn');
+        var replyForm = item.querySelector('.reply-form');
+        var cancelReply = item.querySelector('.cancel-reply-btn');
+        var archiveBtn = item.querySelector('.archive-btn');
+        var sender = item.getAttribute('data-sender') || 'sender';
+
+        if (readBtn) {
+          readBtn.addEventListener('click', function () {
+            var currentlyUnread = item.getAttribute('data-unread') === 'true';
+            var nextUnread = !currentlyUnread;
+            item.setAttribute('data-unread', String(nextUnread));
+            if (dot) dot.classList.toggle('hidden', !nextUnread);
+            readBtn.textContent = nextUnread ? 'Mark Read' : 'Mark Unread';
+            refreshCountsAndFilter();
+            showToast(nextUnread ? 'Marked unread' : 'Marked as read');
+          });
+        }
+
+        if (replyToggle && replyForm) {
+          replyToggle.addEventListener('click', function () {
+            var isHidden = replyForm.classList.contains('hidden');
+            replyForm.classList.toggle('hidden', !isHidden);
+            if (isHidden) {
+              var ta = replyForm.querySelector('textarea');
+              if (ta) ta.focus();
+            }
+          });
+        }
+
+        if (cancelReply && replyForm) {
+          cancelReply.addEventListener('click', function () {
+            replyForm.classList.add('hidden');
+          });
+        }
+
+        if (replyForm) {
+          replyForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            replyForm.classList.add('hidden');
+            replyForm.reset();
+            item.setAttribute('data-unread', 'false');
+            if (dot) dot.classList.add('hidden');
+            if (readBtn) readBtn.textContent = 'Mark Unread';
+            refreshCountsAndFilter();
+            showToast('Reply sent to ' + sender);
+          });
+        }
+
+        if (archiveBtn) {
+          archiveBtn.addEventListener('click', function () {
+            item.remove();
+            refreshCountsAndFilter();
+            showToast('Inquiry archived');
+          });
+        }
+      });
+
+      var markAllBtn = document.getElementById('mark-all-read-btn');
+      if (markAllBtn) {
+        markAllBtn.addEventListener('click', function () {
+          document.querySelectorAll('.inquiry-item').forEach(function (item) {
+            item.setAttribute('data-unread', 'false');
+            var dot = item.querySelector('.unread-dot');
+            var readBtn = item.querySelector('.read-toggle-btn');
+            if (dot) dot.classList.add('hidden');
+            if (readBtn) readBtn.textContent = 'Mark Unread';
+          });
+          refreshCountsAndFilter();
+          showToast('All inquiries marked as read');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

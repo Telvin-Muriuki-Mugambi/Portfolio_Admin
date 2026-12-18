@@ -1,0 +1,163 @@
+.project-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.editor-section .section-heading {
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--outline);
+}
+
+.editor-section .section-heading p {
+  font: 10px 'IBM Plex Mono', monospace;
+  letter-spacing: 0.02em;
+}
+
+.choice-field {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice-field legend {
+  margin-bottom: 10px;
+  color: #4a4944;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.choice-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.choice-options label {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid var(--outline);
+  border-radius: 5px;
+  background: #fffefa;
+  color: #56554f;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.media-slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: 15px;
+}
+
+.upload-slot {
+  min-height: 138px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  border: 1px dashed #c9c6bc;
+  border-radius: 6px;
+  background: #f7f6f1;
+  text-align: center;
+  cursor: pointer;
+}
+
+.upload-slot strong {
+  font-size: 12px;
+}
+
+.upload-slot > span:not(.upload-icon) {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.upload-icon {
+  color: var(--primary);
+  font-size: 24px;
+}
+
+.upload-slot input {
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.media-slots > .field {
+  justify-content: center;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px;
+}
+
+.related-list {
+  min-width: 0;
+}
+
+.related-list h3 {
+  margin: 0 0 12px;
+  color: #585750;
+  font: 500 10px 'IBM Plex Mono', monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.related-option {
+  min-height: 38px;
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid #eeece6;
+  color: #43423d;
+  font-size: 11px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.related-option input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+
+.related-option > span:nth-child(2) {
+  min-width: 0;
+}
+
+.related-option .badge {
+  font-size: 9px;
+}
+
+.related-list > .text-link {
+  margin-top: 12px;
+}
+
+.project-editor > .editor-actions {
+  margin-top: 0;
+}
+
+@media (max-width: 620px) {
+  .media-slots,
+  .related-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .related-option {
+    grid-template-columns: 15px minmax(0, 1fr);
+  }
+
+  .related-option .badge {
+    grid-column: 2;
+  }
+}
