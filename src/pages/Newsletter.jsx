@@ -1,7 +1,8 @@
-import { lazy, Suspense, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import '../styles/pages/newsletter.css'
 import { AdminButton, Badge, PageHeading, SectionHeading } from '../components/PageElements'
 import MarkdownToolbar from '../utils/MarkdownToolbar'
+import { createResource, listResource, publishResource } from '../api/admin'
 
 const MarkdownPreview = lazy(() => import('../utils/MarkdownPreview'))
 
@@ -11,24 +12,71 @@ export default function Newsletter() {
   const [body, setBody] = useState('')
   const [issues, setIssues] = useState([])
   const [notice, setNotice] = useState('')
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
   const editorRef = useRef(null)
 
-  function saveIssue(status) {
-    const issue = {
-      id: `${Date.now()}-${Math.random()}`,
-      subject: subject.trim(),
-      previewText: previewText.trim(),
-      body: body.trim(),
-      status,
-      date: new Date().toISOString().slice(0, 10),
+  const loadIssues = useCallback(async () => {
+    try {
+      setIssues(await listResource('newsletters'))
+      setError('')
+    } catch (requestError) {
+      setError(requestError.message || 'Unable to load newsletters.')
+    } finally {
+      setLoading(false)
     }
+  }, [])
 
-    setIssues((current) => [issue, ...current])
-    setSubject('')
-    setPreviewText('')
-    setBody('')
-    setNotice(status === 'Published' ? 'Newsletter published.' : 'Newsletter saved as a draft.')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+  useEffect(() => {
+    let active = true
+    listResource('newsletters')
+      .then((items) => {
+        if (active) {
+          setIssues(items)
+          setError('')
+        }
+      })
+      .catch((requestError) => {
+        if (active) setError(requestError.message || 'Unable to load newsletters.')
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => { active = false }
+  }, [])
+
+  async function saveIssue(status) {
+    setSaving(true)
+    setError('')
+    setNotice('')
+    try {
+      const issue = await createResource('newsletters', {
+        subject: subject.trim(),
+        preview_text: previewText.trim(),
+        body: body.trim(),
+        status: 'draft',
+      })
+      if (!issue?.id) throw new Error('The API did not return the created newsletter ID.')
+      if (status === 'published') {
+        try {
+          await publishResource('newsletters', issue.id)
+          setNotice('Newsletter published.')
+        } catch (publishError) {
+          setNotice(`Newsletter saved as a draft. It could not be published: ${publishError.message}`)
+        }
+      } else {
+        setNotice('Newsletter saved as a draft.')
+      }
+      setSubject('')
+      setPreviewText('')
+      setBody('')
+      await loadIssues()
+    } catch (requestError) {
+      setError(requestError.message || 'Unable to save the newsletter.')
+    } finally {
+      setSaving(false)
+    }
   }
 
   return (
@@ -40,6 +88,7 @@ export default function Newsletter() {
       />
 
       {notice && <p className="inline-notice" role="status">{notice}</p>}
+      {error && <p className="inline-notice" role="alert">{error}</p>}
 
       <form className="newsletter-form" onSubmit={(event) => { event.preventDefault(); saveIssue('Published') }}>
         <section className="panel newsletter-composer">
@@ -96,30 +145,31 @@ export default function Newsletter() {
             )}
           </section>
           <div className="editor-actions newsletter-actions">
-            <AdminButton variant="primary" type="submit">Publish Newsletter</AdminButton>
-            <AdminButton type="button" onClick={() => saveIssue('Draft')}>Save as Draft</AdminButton>
+            <AdminButton variant="primary" type="submit" disabled={saving}>{saving ? 'Saving…' : 'Publish Newsletter'}</AdminButton>
+            <AdminButton type="button" disabled={saving} onClick={() => saveIssue('Draft')}>Save as Draft</AdminButton>
           </div>
         </section>
       </form>
 
       <section className="dashboard-section content-manager newsletter-issues">
         <SectionHeading title="Your newsletters" detail={`${issues.length} issues`} />
+        {loading && <p role="status">Loading newsletters…</p>}
         {issues.length ? (
           <div className="content-list">
             {issues.map((issue) => (
               <article className="content-row newsletter-issue-row" key={issue.id}>
-                <span className="content-date">{issue.date}</span>
+                <span className="content-date">{issue.published_at?.slice(0, 10) || issue.created_at?.slice(0, 10) || '—'}</span>
                 <div className="content-row-title">
                   <strong>{issue.subject || 'Untitled newsletter'}</strong>
-                  {issue.previewText && <span>{issue.previewText}</span>}
+                  {issue.preview_text && <span>{issue.preview_text}</span>}
                 </div>
-                <Badge tone={issue.status === 'Published' ? 'green' : 'gold'}>{issue.status}</Badge>
+                <Badge tone={issue.status === 'published' ? 'green' : 'gold'}>{issue.status}</Badge>
               </article>
             ))}
           </div>
-        ) : (
+        ) : !loading && !error ? (
           <p className="newsletter-empty-state">No newsletters yet. Your published issues and saved drafts will appear here.</p>
-        )}
+        ) : null}
       </section>
     </div>
   )

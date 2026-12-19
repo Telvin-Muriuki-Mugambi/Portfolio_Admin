@@ -1,44 +1,61 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import '../styles/lib/addprojects.css'
-import { AdminButton, Badge, PageHeading, SectionHeading, Field, TextField } from '../components/PageElements'
+import { AdminButton, PageHeading, SectionHeading, Field, TextField } from '../components/PageElements'
+import { createResource, publishResource } from '../api/admin'
 
-const linkedProjects = [
-  'Loomis Editorial CMS',
-  'Alder Design Tokens',
-  'Kestrel Telemetry Pipeline',
-  'Vireo Accessibility Auditor',
-  'Northwind Query Console',
-  'Harbor Report Builder',
-]
-
-const linkedBlogs = [
-  'Why We Replaced Our Client Cache With Plain SQLite',
-  'Designing Calm Interfaces Without Drop Shadows',
-  'Zero-Downtime Postgres Partitioning Notes',
-  'Notes on Reading Measure and Line Height',
-]
-
-export default function Addprojects({ onNavigate, onBack }) {
+export default function Addprojects({ onBack, onSaved }) {
   const [featured, setFeatured] = useState(true)
-  const [notice, setNotice] = useState('')
-  const [publishCount, setPublishCount] = useState(0)
+  const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [createdProjectId, setCreatedProjectId] = useState('')
+  const formRef = useRef(null)
 
-  function submitProject(event, status) {
+  async function submitProject(event, status) {
     event.preventDefault()
-    setPublishCount((count) => count + 1)
-    setNotice(status === 'published' ? 'New Project is now live under Work Project.' : 'Project saved as a draft.')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    setError('')
+    setSubmitting(true)
+    try {
+      let projectId = createdProjectId
+      if (!projectId) {
+        const fields = new FormData(formRef.current)
+        const content = ['context', 'challenge', 'solution', 'outcome']
+          .map((key) => {
+            const value = fields.get(key)?.toString().trim()
+            return value ? `## ${key[0].toUpperCase()}${key.slice(1)}\n\n${value}` : ''
+          })
+          .filter(Boolean)
+          .join('\n\n')
+        const project = await createResource('projects', {
+          title: fields.get('title').toString().trim(),
+          slug: fields.get('slug').toString().trim(),
+          summary: fields.get('summary').toString().trim(),
+          timeline: fields.get('timeline').toString().trim() || fields.get('year').toString().trim(),
+          content,
+          project_type: fields.get('project_type'),
+          category: fields.get('category'),
+          live_url: fields.get('live_url') || null,
+          repo_url: fields.get('repo_url') || null,
+          is_featured: featured,
+          status: 'draft',
+        })
+        if (!project?.id) throw new Error('The API did not return the created project ID.')
+        projectId = project.id
+        setCreatedProjectId(projectId)
+      }
+
+      if (status === 'published') {
+        await publishResource('projects', projectId)
+      }
+      onSaved(status === 'published' ? 'Project published.' : 'Project saved as a draft.')
+    } catch (requestError) {
+      setError(requestError.message || 'Unable to save the project.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
     <div className="projects-page page-content">
-      {notice && (
-        <div className="publish-banner" role="status">
-          <div><Badge tone="green">{publishCount > 1 ? 'Saved' : 'Published'}</Badge> <strong>{notice}</strong></div>
-          <a href="/projects">Preview Case Study ↗</a>
-          <button type="button" aria-label="Dismiss notification" onClick={() => setNotice('')}>×</button>
-        </div>
-      )}
       <PageHeading
         eyebrow="PROJECT LAUNCHER"
         title="Launch New Project"
@@ -46,33 +63,32 @@ export default function Addprojects({ onNavigate, onBack }) {
         action={<AdminButton onClick={onBack}>← Back to Projects</AdminButton>}
       />
 
-      <form className="project-editor" onSubmit={(event) => submitProject(event, 'published')}>
+      {error && <p className="inline-notice" role="alert">{error}</p>}
+      <form ref={formRef} className="project-editor" onSubmit={(event) => submitProject(event, 'published')}>
         <section className="panel editor-section">
-          <SectionHeading title="Identity & Classification" detail="Step 1 of 3" />
+          <SectionHeading title="Identity & Classification" detail="Step 1 of 2" />
           <div className="form-grid">
-            <Field label="Project Title" placeholder="e.g. Northwind Query Console" required />
-            <Field label="URL Slug" placeholder="northwind-query-console" required />
-            <TextField className="field-span" label="1-Sentence Subtitle / Outcome Summary" rows="2" placeholder="A concise summary of the project and its impact..." required />
+            <Field label="Project Title" name="title" placeholder="e.g. Northwind Query Console" required />
+            <Field label="URL Slug" name="slug" placeholder="northwind-query-console" required />
+            <TextField className="field-span" label="1-Sentence Subtitle / Outcome Summary" name="summary" rows="2" placeholder="A concise summary of the project and its impact..." required />
             <fieldset className="choice-field field-span">
               <legend>Project Type</legend>
               <div className="choice-options">
                 {['Client Project', 'Personal Project', 'Work Project', 'Pro Bono Project'].map((type, index) => (
-                  <label key={type}><input type="radio" name="project-type" defaultChecked={index === 2} />{type}</label>
+                  <label key={type}><input type="radio" name="project_type" value={type} defaultChecked={index === 2} />{type}</label>
                 ))}
               </div>
             </fieldset>
             <label className="field">
               <span>Category</span>
-              <select defaultValue="Web Apps">
+              <select name="category" defaultValue="Web Apps">
                 <option>Web Apps</option><option>Systems</option><option>Tools</option>
               </select>
             </label>
-            <Field label="Role" placeholder="Product engineer" />
-            <Field label="Timeline" placeholder="Jan 2024 — Jun 2025" />
-            <Field label="Year" type="number" placeholder="2026" />
-            <Field className="field-span" label="Tech Stack" placeholder="React, TypeScript, PostgreSQL..." />
-            <Field label="Live URL" type="url" placeholder="https://" />
-            <Field label="Source URL" type="url" placeholder="https://" />
+            <Field label="Timeline" name="timeline" placeholder="Jan 2024 — Jun 2025" />
+            <Field label="Year" name="year" type="number" placeholder="2026" />
+            <Field label="Live URL" name="live_url" type="url" placeholder="https://" />
+            <Field label="Source URL" name="repo_url" type="url" placeholder="https://" />
             <label className="checkbox-field field-span">
               <input type="checkbox" checked={featured} onChange={(event) => setFeatured(event.target.checked)} />
               <span>Feature in Selected Projects on the Home page</span>
@@ -81,70 +97,27 @@ export default function Addprojects({ onNavigate, onBack }) {
         </section>
 
         <section className="panel editor-section">
-          <SectionHeading title="Case Study Narrative" detail="Step 2 of 3 · 68ch prose" />
+          <SectionHeading title="Case Study Narrative" detail="Step 2 of 2 · 68ch prose" />
           <div className="form-grid">
-            <TextField className="field-span" label="Context" rows="4" placeholder="Set the scene: what was the project and who was it for?" />
-            <TextField className="field-span" label="The Challenge" rows="4" placeholder="What problem needed to be solved?" />
-            <TextField className="field-span" label="The Solution" rows="5" placeholder="Describe the approach, key decisions, and implementation." />
-            <TextField className="field-span" label="Outcome (Accented Callout)" rows="3" placeholder="Share the measurable result." />
+            <TextField className="field-span" label="Context" name="context" rows="4" placeholder="Set the scene: what was the project and who was it for?" />
+            <TextField className="field-span" label="The Challenge" name="challenge" rows="4" placeholder="What problem needed to be solved?" />
+            <TextField className="field-span" label="The Solution" name="solution" rows="5" placeholder="Describe the approach, key decisions, and implementation." />
+            <TextField className="field-span" label="Outcome (Accented Callout)" name="outcome" rows="3" placeholder="Share the measurable result." />
           </div>
         </section>
 
         <section className="panel editor-section">
-          <SectionHeading title="Testimonial" detail="Optional · Client or collaborator feedback" />
-          <div className="form-grid">
-            <TextField className="field-span" label="Testimonial" rows="4" placeholder="Add the client's or collaborator's words..." />
-            <Field label="Person's Name" placeholder="e.g. Alex Morgan" />
-            <Field label="Role / Title" placeholder="e.g. Head of Product" />
-            <Field className="field-span" label="Company / Organization" placeholder="e.g. Northstar Labs" />
-          </div>
-        </section>
-
-        <section className="panel editor-section">
-          <SectionHeading title="Curated Media Slots" detail="Step 3 of 3 · 820px framed" />
-          <div className="media-slots">
-            <label className="upload-slot">
-              <span className="upload-icon">▧</span>
-              <strong>Architecture Diagram / Image</strong>
-              <span>Attach SVG, PNG, or diagram asset</span>
-              <input type="file" accept=".svg,.png,.jpg,.jpeg,.webp" />
-            </label>
-            <Field label="16:9 Demo Video Embed" type="url" placeholder="Paste a video embed URL" />
-          </div>
-        </section>
-
-        <section className="panel editor-section related-section">
-          <SectionHeading title="Related Content" detail="3 linked" />
-          <div className="related-grid">
-            <div className="related-list">
-              <h3>Linked Projects</h3>
-              {linkedProjects.map((item, index) => (
-                <label className="related-option" key={item}>
-                  <input type="checkbox" defaultChecked={index < 2} />
-                  <span>{item}</span>
-                  {index < 2 && <Badge>{index === 0 ? 'Client Project · 2025' : 'Personal Project · 2024'}</Badge>}
-                </label>
-              ))}
-              <button type="button" className="text-link">＋ Link project</button>
-            </div>
-            <div className="related-list">
-              <h3>Linked Blogs</h3>
-              {linkedBlogs.map((item, index) => (
-                <label className="related-option" key={item}>
-                  <input type="checkbox" defaultChecked={index === 0} />
-                  <span>{item}</span>
-                  {index === 0 && <Badge>Engineering · 7 min read</Badge>}
-                </label>
-              ))}
-              <button type="button" className="text-link" onClick={(event) => onNavigate(event, '/blog')}>＋ Link blog</button>
-            </div>
-          </div>
+          <SectionHeading title="Media, testimonials & related content" detail="Not connected yet" />
+          <p className="empty-note">
+            The backend contract does not include the create or upload payloads for these fields. They are omitted so the form does not
+            report unsaved details as successful.
+          </p>
         </section>
 
         <div className="editor-actions">
-          <AdminButton variant="primary" type="submit">Publish Project</AdminButton>
-          <AdminButton type="button" onClick={(event) => submitProject(event, 'draft')}>Save as Draft</AdminButton>
-          <AdminButton type="reset" onClick={() => setNotice('')}>Reset form</AdminButton>
+          <AdminButton variant="primary" type="submit" disabled={submitting}>{submitting ? 'Saving…' : createdProjectId ? 'Retry Publish' : 'Publish Project'}</AdminButton>
+          <AdminButton type="button" disabled={submitting} onClick={(event) => submitProject(event, 'draft')}>Save as Draft</AdminButton>
+          <AdminButton type="reset" onClick={() => { setCreatedProjectId(''); setFeatured(true) }}>Reset form</AdminButton>
         </div>
       </form>
     </div>

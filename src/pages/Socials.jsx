@@ -1,24 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import '../styles/pages/socials.css'
 import { AdminButton, PageHeading, SectionHeading } from '../components/PageElements'
-
-const initialSocialLinks = [
-  {
-    label: 'GitHub',
-    description: 'Code repositories and open-source work',
-    href: 'https://github.com/Telvin-Muriuki-Mugambi',
-  },
-  {
-    label: 'LinkedIn',
-    description: 'Professional experience and career background',
-    href: 'https://www.linkedin.com/in/telvin-muriuki-davis-mugambi/',
-  },
-  {
-    label: 'X',
-    description: 'Short-form notes and conversations',
-    href: 'https://x.com/Muriuki_Telvin',
-  },
-]
+import { createResource, deleteResource, listResource } from '../api/admin'
 
 const defaultDescriptions = {
   GitHub: 'Code repositories and open-source work',
@@ -27,12 +10,32 @@ const defaultDescriptions = {
 }
 
 export default function Socials() {
-  const [links, setLinks] = useState(initialSocialLinks)
+  const [links, setLinks] = useState([])
   const [addingLink, setAddingLink] = useState(false)
   const [label, setLabel] = useState('')
   const [description, setDescription] = useState('')
   const [href, setHref] = useState('')
   const [notice, setNotice] = useState('')
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    let active = true
+    listResource('socials')
+      .then((items) => {
+        if (active) {
+          setLinks(items)
+          setError('')
+        }
+      })
+      .catch((requestError) => {
+        if (active) setError(requestError.message || 'Unable to load social links.')
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => { active = false }
+  }, [])
 
   function updateLabel(value) {
     setLabel(value)
@@ -41,7 +44,7 @@ export default function Socials() {
     }
   }
 
-  function addSocialLink(event) {
+  async function addSocialLink(event) {
     event.preventDefault()
     const newLink = { label: label.trim(), description: description.trim(), href: href.trim() }
     if (links.some((link) => link.label.toLowerCase() === newLink.label.toLowerCase())) {
@@ -49,17 +52,29 @@ export default function Socials() {
       return
     }
 
-    setLinks((current) => [...current, newLink])
-    setLabel('')
-    setDescription('')
-    setHref('')
-    setAddingLink(false)
-    setNotice(`${newLink.label} added to your social links.`)
+    setError('')
+    try {
+      const created = await createResource('socials', newLink)
+      setLinks((current) => [...current, created])
+      setLabel('')
+      setDescription('')
+      setHref('')
+      setAddingLink(false)
+      setNotice(`${newLink.label} added to your social links.`)
+    } catch (requestError) {
+      setError(requestError.message || 'Unable to add this social link.')
+    }
   }
 
-  function removeSocialLink(labelToRemove) {
-    setLinks((current) => current.filter((link) => link.label !== labelToRemove))
-    setNotice(`${labelToRemove} removed from your social links.`)
+  async function removeSocialLink(link) {
+    setError('')
+    try {
+      await deleteResource('socials', link.id)
+      setLinks((current) => current.filter((item) => item.id !== link.id))
+      setNotice(`${link.label} removed from your social links.`)
+    } catch (requestError) {
+      setError(requestError.message || `Unable to remove ${link.label}.`)
+    }
   }
 
   return (
@@ -78,28 +93,30 @@ export default function Socials() {
       <section className="dashboard-section content-manager socials-manager">
         <SectionHeading title="Social links" detail={`${links.length} links`} />
         {notice && <p className="inline-notice" role="status">{notice}</p>}
+        {error && <p className="inline-notice" role="alert">{error}</p>}
+        {loading && <p role="status">Loading social links…</p>}
         {links.length ? (
           <div className="social-link-list">
             {links.map((link) => (
-              <article className="social-link-row" key={link.label}>
+              <article className="social-link-row" key={link.id}>
                 <div className="social-link-copy">
-                  <a href={link.href} target="_blank" rel="noreferrer">{link.label}</a>
+                  <a href={link.href || link.url} target="_blank" rel="noreferrer">{link.label}</a>
                   <p>{link.description}</p>
-                  <span>{link.href}</span>
+                  <span>{link.href || link.url}</span>
                 </div>
                 <AdminButton
                   className="social-remove-button"
                   aria-label={`Remove ${link.label}`}
-                  onClick={() => removeSocialLink(link.label)}
+                  onClick={() => removeSocialLink(link)}
                 >
                   Remove
                 </AdminButton>
               </article>
             ))}
           </div>
-        ) : (
+        ) : !loading && !error ? (
           <p className="social-empty-state">No social links yet. Add one to show it on your profile.</p>
-        )}
+        ) : null}
       </section>
 
       {addingLink && (

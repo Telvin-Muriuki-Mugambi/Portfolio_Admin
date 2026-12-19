@@ -3,41 +3,22 @@ import { useAuth } from '../context/useAuth'
 import '../styles/pages/login.css'
 
 export default function Login({ onAuthenticated, initializationError }) {
-  const [mode, setMode] = useState('login')
-  const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [confirmation, setConfirmation] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const { login, signup } = useAuth()
-  const isSignup = mode === 'signup'
-
-  function changeMode(nextMode) {
-    setMode(nextMode)
-    setError('')
-    setNotice('')
-  }
+  const { login } = useAuth()
 
   async function submit(event) {
     event.preventDefault()
     setError('')
     setNotice('')
 
-    if (isSignup && password !== confirmation) {
-      setError('Passwords do not match.')
-      return
-    }
-
     setIsSubmitting(true)
     try {
-      if (isSignup) {
-        await signup({ name: name.trim(), email: email.trim(), password })
-      } else {
-        await login({ email: email.trim(), password })
-      }
+      await login({ email: email.trim(), password })
       onAuthenticated()
     } catch (requestError) {
       setError(requestError.message || 'Unable to authenticate. Please try again.')
@@ -62,11 +43,9 @@ export default function Login({ onAuthenticated, initializationError }) {
         <section className="auth-card" aria-labelledby="auth-heading">
           <div className="auth-intro">
             <span className="auth-eyebrow">STUDIO ACCESS</span>
-            <h1 id="auth-heading">{isSignup ? 'Create admin account' : 'Sign in'}</h1>
+            <h1 id="auth-heading">Sign in</h1>
             <p>
-              {isSignup
-                ? 'Set up the initial account to manage your portfolio.'
-                : 'Enter your credentials to manage projects, writing, and inquiries.'}
+              Enter your credentials to manage projects, writing, and inquiries.
             </p>
           </div>
 
@@ -79,21 +58,6 @@ export default function Login({ onAuthenticated, initializationError }) {
           {notice && <p className="auth-message" role="status">{notice}</p>}
 
           <form className="auth-form" onSubmit={submit}>
-            {isSignup && (
-              <label className="auth-field">
-                <span>Name</span>
-                <input
-                  type="text"
-                  name="name"
-                  autoComplete="name"
-                  value={name}
-                  onChange={(event) => setName(event.target.value)}
-                  placeholder="Your name"
-                  required
-                />
-              </label>
-            )}
-
             <label className="auth-field">
               <span>Email</span>
               <input
@@ -110,24 +74,22 @@ export default function Login({ onAuthenticated, initializationError }) {
             <label className="auth-field">
               <span className="auth-label-row">
                 <span>Password</span>
-                {!isSignup && (
-                  <button
-                    className="auth-text-button"
-                    type="button"
-                    onClick={() => setNotice('Password reset is not configured. Contact the site administrator.')}
-                  >
-                    Forgot password?
-                  </button>
-                )}
+                <button
+                  className="auth-text-button"
+                  type="button"
+                  onClick={() => setNotice('Password reset is not configured. Contact the site administrator.')}
+                >
+                  Forgot password?
+                </button>
               </span>
               <span className="auth-password-wrap">
                 <input
                   type={showPassword ? 'text' : 'password'}
                   name="password"
-                  autoComplete={isSignup ? 'new-password' : 'current-password'}
+                  autoComplete="current-password"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  placeholder={isSignup ? 'Create a password' : 'Enter your password'}
+                  placeholder="Enter your password"
                   required
                 />
                 <button
@@ -144,37 +106,11 @@ export default function Login({ onAuthenticated, initializationError }) {
               </span>
             </label>
 
-            {isSignup && (
-              <label className="auth-field">
-                <span>Confirm password</span>
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  name="confirmation"
-                  autoComplete="new-password"
-                  value={confirmation}
-                  onChange={(event) => setConfirmation(event.target.value)}
-                  placeholder="Re-enter your password"
-                  required
-                />
-              </label>
-            )}
-
             <button className="auth-submit" type="submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Please wait…' : isSignup ? 'Create account' : 'Sign in'}
+              {isSubmitting ? 'Please wait…' : 'Sign in'}
             </button>
           </form>
-
-          <p className="auth-switch">
-            {isSignup ? 'Already have an account?' : 'Setting up the admin account?'}
-            {' '}
-            <button
-              className="auth-text-button"
-              type="button"
-              onClick={() => changeMode(isSignup ? 'login' : 'signup')}
-            >
-              {isSignup ? 'Sign in' : 'Create the first admin account'}
-            </button>
-          </p>
+          <p className="auth-switch">Admin accounts are created by the backend seed script.</p>
         </section>
 
         <footer className="auth-footer">

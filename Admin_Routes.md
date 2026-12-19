@@ -1,196 +1,140 @@
-# Portfolio Admin Routes
+# Portfolio Admin API
 
-This document catalogs the routes used by the admin frontend and the API routes
-the backend will need to support its current screens. The frontend is a Vite
-single-page app; the page paths below are client-side routes, not API endpoints.
+This document describes the Flask backend contract used by the Admin frontend.
+The backend runs at `http://127.0.0.1:5001` during local development. Vite
+proxies `/api` requests to it, so browser requests remain same-origin locally.
 
-## Conventions
+Set `VITE_API_BASE_URL` to the backend API root (including `/api`) when hosting
+the frontend without that development proxy. For example:
 
-- API prefix: `/api`
-- Send and receive JSON unless a route explicitly handles a file upload.
-- Admin API routes require an authenticated session. The frontend sends
-  same-origin cookies with `credentials: 'include'`.
-- Authentication endpoints currently return `{ "user": { ... } }`. For other
-  endpoints, return the resource directly (or a list for collection requests).
-- Errors should use a non-2xx status and a JSON body such as
-  `{ "message": "A useful explanation." }`.
-- Resource IDs are opaque strings. Use ISO 8601 dates/timestamps in API
-  responses; the UI can format them for display.
+```text
+VITE_API_BASE_URL=https://api.example.com/api
+```
 
-## Admin page routes
+## Authentication
 
-| Method | Path | Screen | Access |
-| --- | --- | --- | --- |
-| GET | `/login` | Sign in / create the initial admin account | Public |
-| GET | `/` | Dashboard | Admin |
-| GET | `/experience` | Professional experience manager | Admin |
-| GET | `/tech-stack` | Technology stack manager | Admin |
-| GET | `/projects` | Project list and project editor | Admin |
-| GET | `/blog` | Blog list and essay editor | Admin |
-| GET | `/newsletter` | Newsletter composer and issue list | Admin |
-| GET | `/socials` | Social links manager | Admin |
-| GET | `/inquiries` | Contact inquiries inbox | Admin |
+- `POST /api/auth/login` accepts `{ "email": "...", "password": "..." }`.
+- A successful response contains `{ "access_token": "..." }`.
+- Admin requests send `Authorization: Bearer <access_token>`.
+- The token is saved in browser local storage. A dashboard request checks
+  stored tokens when the app starts; a `401` clears the token and returns to
+  the sign-in screen.
+- There are no session, signup, or logout endpoints. Create the initial admin
+  by running `pipenv run python scripts/seed_initial_data.py` in the backend
+  repository. Signing out clears the token in the frontend.
 
-Unauthenticated visitors are redirected to `/login`. After successful
-authentication, the frontend navigates to `/`.
+## Admin resources
 
-## Authentication API (implemented by the frontend)
+All resource endpoints require the bearer token and use the `/api/admin`
+prefix. The API serializes resource fields as `snake_case`.
 
-| Method | Path | Purpose | Request body |
-| --- | --- | --- | --- |
-| GET | `/api/auth/session` | Check the current session | None |
-| POST | `/api/auth/login` | Sign in | `{ "email": "admin@example.com", "password": "…" }` |
-| POST | `/api/auth/signup` | Create the initial admin account | `{ "name": "Admin Name", "email": "admin@example.com", "password": "…" }` |
-| POST | `/api/auth/logout` | End the current session | None |
+| Resource | Collection endpoint |
+| --- | --- |
+| Projects | `/projects` |
+| Blog posts | `/blogs` (also `/blog`) |
+| Case studies | `/case-studies` |
+| Experience | `/experiences` (also `/experience`) |
+| Technology stack | `/tech-stack` |
+| Social links | `/socials` (also `/social-links`) |
+| Testimonials | `/testimonials` |
+| Media | `/media` |
+| Inquiries | `/inquiries` |
+| Followers | `/followers` |
+| Newsletters | `/newsletters` |
 
-Successful session, login, and signup responses must include a `user` property,
-for example `{ "user": { "id": "…", "name": "Admin Name", "email": "admin@example.com" } }`.
-Return `401 Unauthorized` when there is no valid session. Login should also
-return `401` for invalid credentials. The frontend treats other session-check
-errors as service errors. Signup should be restricted to the initial account
-setup (or otherwise protected against unrestricted public account creation).
+Each resource supports `GET` collection, `POST` create, `GET` by ID, `PATCH`
+partial update, `PUT` full update, and `DELETE` by ID. Collection requests
+accept `page` and `limit` (default 1 and 50; maximum 100), and applicable
+`status`, `category`, `topic`, and `type` filters. Collection responses are
+JSON arrays, except `/tech-stack`, which groups technology objects by category.
+Successful deletes return `204 No Content`.
 
-## Admin content API (to implement)
+### Additional endpoints
 
-These are proposed backend routes derived from the current admin screens; aside
-from the authentication routes above, the frontend currently uses local sample
-data and does not call these endpoints yet.
-
-### Dashboard
-
-| Method | Path | Purpose |
+| Method | Endpoint | Purpose |
 | --- | --- | --- |
-| GET | `/api/admin/dashboard` | Return summary counts, recent inquiries, recent projects/posts, and follower totals for the overview |
-| PATCH | `/api/admin/settings/availability` | Update the public availability status |
+| GET | `/api/admin/dashboard` | Dashboard counts and recent activity |
+| PATCH | `/api/admin/experiences/order` | Save experience order using `{ "ids": [...] }` |
+| PATCH | `/api/admin/inquiries/mark-all-read` | Mark all inquiries as read |
+| POST | `/api/admin/inquiries/:id/replies` | Send a reply |
+| POST | `/api/admin/projects/:id/publish` | Publish a project |
+| POST | `/api/admin/blogs/:id/publish` (also `/blog/:id/publish`) | Publish a blog post |
+| POST | `/api/admin/newsletters/:id/publish` | Publish a newsletter |
 
-Availability request: `{ "available": true }`.
-
-### Projects
-
-| Method | Path | Purpose |
+| Method | Endpoint | Purpose |
 | --- | --- | --- |
-| GET | `/api/admin/projects` | List projects; support optional `status`, `type`, `page`, and `limit` query parameters |
-| POST | `/api/admin/projects` | Create a project |
-| GET | `/api/admin/projects/:projectId` | Get a project for editing |
-| PATCH | `/api/admin/projects/:projectId` | Update a project |
-| DELETE | `/api/admin/projects/:projectId` | Delete a project |
+| PUT / DELETE | `/api/admin/projects/:id/blogs/:blogId` | Link or unlink a blog |
+| PUT / DELETE | `/api/admin/projects/:id/tech-stack/:technologyId` | Link or unlink a technology |
+| PUT / DELETE | `/api/admin/projects/:id/media/:mediaId` | Link or unlink project media |
+| PATCH | `/api/admin/projects/:id/media/:mediaId` | Set media `display_order` |
+| PUT / DELETE | `/api/admin/blogs/:id/media/:mediaId` | Link or unlink blog media |
+| PATCH | `/api/admin/blogs/:id/media/:mediaId` | Set media `display_order` |
 
-Project fields used by the editor: `title`, `slug`, `summary`, `type`
-(`Client Project`, `Personal Project`, `Work Project`, or `Pro Bono Project`),
-`category`, `role`, `timeline`, `year`, `techStack`, `liveUrl`, `sourceUrl`,
-`featured`, `narrative` (`context`, `challenge`, `solution`, `outcome`),
-`testimonial` (`quote`, `name`, `role`, `company`), `media` (image/diagram and
-video embed URL), `relatedProjectIds`, `relatedBlogIds`, and `status` (`draft`
-or `published`).
+Newsletter and inquiry-reply delivery are not configured; those operations
+return `501 Not Implemented` rather than reporting false success.
 
-### Blog posts
+## Response examples
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| GET | `/api/admin/blog` | List posts; support optional `status`, `topic`, `page`, and `limit` query parameters |
-| POST | `/api/admin/blog` | Create a post or draft |
-| GET | `/api/admin/blog/:postId` | Get a post for editing |
-| PATCH | `/api/admin/blog/:postId` | Update a post |
-| DELETE | `/api/admin/blog/:postId` | Delete a post |
+Login:
 
-Post fields used by the editor: `title`, `slug`, `topic` (`Engineering`,
-`Design`, or `Notes`), `publishDate`, `excerpt`, Markdown `body`,
-`notifyFollowers`, `includeInRss`, `relatedProjectIds`, `relatedPostIds`, and
-`status` (`draft` or `published`). Derive reading time from the body or return
-it as `readingTimeMinutes`.
+```json
+{ "access_token": "<JWT>" }
+```
 
-### Experience
+Project:
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| GET | `/api/admin/experience` | List timeline entries |
-| POST | `/api/admin/experience` | Add a timeline entry |
-| PATCH | `/api/admin/experience/:experienceId` | Update a timeline entry |
-| DELETE | `/api/admin/experience/:experienceId` | Remove a timeline entry |
-| PATCH | `/api/admin/experience/order` | Save the timeline order |
+```json
+{
+  "id": "<uuid>",
+  "title": "Portfolio API",
+  "slug": "portfolio-api",
+  "summary": "...",
+  "timeline": "2026",
+  "content": "...",
+  "project_type": "Personal Project",
+  "category": "Backend",
+  "live_url": null,
+  "repo_url": null,
+  "status": "draft",
+  "is_featured": false,
+  "published_at": null,
+  "created_at": "<ISO-8601>",
+  "updated_at": "<ISO-8601>",
+  "tech_stack": [],
+  "case_study": null,
+  "media": [],
+  "blogs": [],
+  "testimonials": []
+}
+```
 
-Entry fields: `role`, `company`, `startYear`, `endYear` (null for a current
-role), `current`, and `impact`. The UI displays the year range and impact in
-the public portfolio.
+Blog post:
 
-### Tech stack
+```json
+{
+  "id": "<uuid>",
+  "title": "Example",
+  "slug": "example",
+  "excerpt": "...",
+  "content": "Markdown body",
+  "topic": "Engineering",
+  "read_time_minutes": 5,
+  "status": "draft",
+  "published_at": null,
+  "created_at": "<ISO-8601>",
+  "updated_at": "<ISO-8601>",
+  "projects": [],
+  "media": []
+}
+```
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| GET | `/api/admin/tech-stack` | List technologies grouped by category |
-| POST | `/api/admin/tech-stack` | Add a technology |
-| PATCH | `/api/admin/tech-stack/:technologyId` | Update a technology or its category |
-| DELETE | `/api/admin/tech-stack/:technologyId` | Remove a technology |
+Dashboard responses contain `counts`, `recentInquiries`, `recentProjects`, and
+`recentBlogs`. Error responses use an envelope such as
+`{ "error": { "code": "UNAUTHORIZED", "message": "Authentication is required." } }`.
 
-Technology fields: `name`, `category` (`Frontend`, `Backend`,
-`Infrastructure`, or `Workflow`), and `showOnHome`.
+## Frontend routes
 
-### Social links
+These are client-side Admin screens, not backend endpoints:
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| GET | `/api/admin/social-links` | List social links |
-| POST | `/api/admin/social-links` | Add a social link |
-| PATCH | `/api/admin/social-links/:socialLinkId` | Update a social link |
-| DELETE | `/api/admin/social-links/:socialLinkId` | Remove a social link |
-
-Social link fields: `label`, `description`, and `href`.
-
-### Newsletter
-
-| Method | Path | Purpose |
-| --- | --- | --- |
-| GET | `/api/admin/newsletters` | List newsletter issues; support optional `status`, `page`, and `limit` |
-| POST | `/api/admin/newsletters` | Create and publish an issue or save it as a draft |
-| GET | `/api/admin/newsletters/:newsletterId` | Get an issue |
-| PATCH | `/api/admin/newsletters/:newsletterId` | Update an issue |
-| DELETE | `/api/admin/newsletters/:newsletterId` | Delete an issue |
-
-Issue fields: `subject`, `previewText`, Markdown `body`, and `status` (`draft`
-or `published`). Set the publication date on publish. If the backend handles
-delivery, return an explicit delivery result and surface failures rather than
-reporting a failed send as published.
-
-### Inquiries
-
-| Method | Path | Purpose |
-| --- | --- | --- |
-| GET | `/api/admin/inquiries` | List inquiries; support optional `status`, `category`, `page`, and `limit` |
-| GET | `/api/admin/inquiries/:inquiryId` | Get an inquiry |
-| PATCH | `/api/admin/inquiries/:inquiryId` | Update read or archive status |
-| POST | `/api/admin/inquiries/:inquiryId/replies` | Send a reply and record it |
-| POST | `/api/admin/inquiries/mark-all-read` | Mark all inquiries as read |
-
-Inquiry fields: `name`, `email`, `category` (`Freelance`, `Hiring`, or
-`General`), `type`, `message`, `createdAt`, `readAt` (null when unread),
-`archivedAt` (null when active), and reply history. A status update can use
-`{ "read": true }` or `{ "archived": true }`. A reply request can use
-`{ "body": "…" }`.
-
-## Public portfolio API (for the portfolio site)
-
-These read routes separate public data from admin-only management routes. They
-are recommendations for integration with the public portfolio, not routes
-currently called by this admin app.
-
-| Method | Path | Purpose |
-| --- | --- | --- |
-| GET | `/api/public/projects` | List published projects |
-| GET | `/api/public/projects/:slug` | Get a published project |
-| GET | `/api/public/blog` | List published posts |
-| GET | `/api/public/blog/:slug` | Get a published post |
-| GET | `/api/public/experience` | Get published experience entries |
-| GET | `/api/public/tech-stack` | Get technologies configured to appear publicly |
-| GET | `/api/public/social-links` | Get public social links |
-| POST | `/api/public/inquiries` | Submit a contact form inquiry |
-| POST | `/api/public/newsletter/subscriptions` | Subscribe an email address |
-
-Public submissions should validate input and apply suitable abuse prevention.
-Only published content should be returned from public read routes.
-
-## Media upload
-
-The project editor accepts image and diagram files. If uploads are stored by the
-backend, provide an authenticated multipart endpoint such as
-`POST /api/admin/uploads` with a `file` field. Return the stored asset URL and
-metadata, and validate allowed file types and size.
+`/login`, `/`, `/experience`, `/tech-stack`, `/projects`, `/blog`,
+`/newsletter`, `/socials`, and `/inquiries`.
