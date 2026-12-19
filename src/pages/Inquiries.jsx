@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import '../styles/pages/inquiries.css'
 import { AdminButton, Badge, PageHeading, SectionHeading } from '../components/PageElements'
 import { apiPatch, apiPost } from '../api/client'
-import { listResource, updateResource } from '../api/admin'
+import { listResource, notifyInquiriesChanged, updateResource } from '../api/admin'
 
 const filters = ['All', 'Unread', 'Freelance', 'Hiring', 'General']
 
@@ -59,6 +59,7 @@ export default function Inquiries() {
     setError('')
     try {
       await updateResource('inquiries', item.id, update)
+      notifyInquiriesChanged()
       await loadInquiries()
     } catch (requestError) {
       setError(requestError.message || 'Unable to update the inquiry.')
@@ -69,6 +70,7 @@ export default function Inquiries() {
     setError('')
     try {
       await apiPatch('/admin/inquiries/mark-all-read', {})
+      notifyInquiriesChanged()
       await loadInquiries()
     } catch (requestError) {
       setError(requestError.message || 'Unable to mark inquiries as read.')
@@ -80,6 +82,7 @@ export default function Inquiries() {
     setError('')
     try {
       await apiPost(`/admin/inquiries/${encodeURIComponent(item.id)}/replies`, { body: replyBody.trim() })
+      notifyInquiriesChanged()
       setReplying(null)
       setReplyBody('')
       setNotice('Reply sent.')

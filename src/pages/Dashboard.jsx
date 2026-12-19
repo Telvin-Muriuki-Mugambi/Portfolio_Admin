@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import '../styles/pages/dashboard.css'
 import { AdminButton, Badge, PageHeading, SectionHeading } from '../components/PageElements'
 import { apiPatch } from '../api/client'
-import { getDashboard } from '../api/admin'
+import { getDashboard, notifyInquiriesChanged } from '../api/admin'
 
 export default function Dashboard({ onNavigate }) {
   const [dashboard, setDashboard] = useState(null)
@@ -42,6 +42,7 @@ export default function Dashboard({ onNavigate }) {
   async function markInquiryRead(inquiry) {
     try {
       await apiPatch(`/admin/inquiries/${encodeURIComponent(inquiry.id)}`, { read: true })
+      notifyInquiriesChanged()
       await loadDashboard()
     } catch (requestError) {
       setError(requestError.message || 'Unable to mark the inquiry as read.')

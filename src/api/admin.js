@@ -28,3 +28,7 @@ export function getDashboard() {
 export function publishResource(resource, id) {
   return apiPost(`/admin/${resource}/${encodeURIComponent(id)}/publish`, {})
 }
+
+export function notifyInquiriesChanged() {
+  window.dispatchEvent(new Event('admin:inquiries-updated'))
+}
