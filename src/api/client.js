@@ -1,4 +1,6 @@
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '')
+// Accepts the backend origin with or without a trailing /api.
+const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '').replace(/\/api$/, '')
+const API_BASE_URL = `${API_ORIGIN}/api`
 const TOKEN_KEY = 'portfolio-admin-access-token'
 
 export class ApiError extends Error {
