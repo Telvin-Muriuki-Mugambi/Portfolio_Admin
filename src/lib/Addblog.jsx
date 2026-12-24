@@ -1,69 +1,75 @@
 import { lazy, Suspense, useRef, useState } from 'react'
 import '../styles/lib/addblog.css'
-import { AdminButton, Badge, PageHeading, SectionHeading, Field, TextField } from '../components/PageElements'
+import { AdminButton, PageHeading, SectionHeading, Field, TextField } from '../components/PageElements'
 import MarkdownToolbar from '../utils/MarkdownToolbar'
+import { createResource, publishResource } from '../api/admin'
 
 const MarkdownPreview = lazy(() => import('../utils/MarkdownPreview'))
 
-const recentPosts = [
-  ['2026-10-14', 'Designing Calm Interfaces Without Drop Shadows', 'Design · 5 min read'],
-  ['2026-08-03', 'Why We Replaced Our Client Cache With Plain SQLite', 'Engineering · 7 min read'],
-]
-
-const relatedEssays = [
-  'Designing Calm Interfaces Without Drop Shadows',
-  'Why We Replaced Our Client Cache With Plain SQLite',
-  'Notes on Reading Measure and Line Height',
-  'Zero-Downtime Postgres Partitioning Notes',
-  'Composing Accessible Tab Bars in Vanilla JS',
-]
-
-export default function Addblog({ onNavigate, onBack }) {
+export default function Addblog({ onBack, onSaved }) {
   const [title, setTitle] = useState('')
   const [body, setBody] = useState('')
-  const [notice, setNotice] = useState('')
-  const [followers, setFollowers] = useState(true)
-  const [rss, setRss] = useState(true)
+  const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [createdPostId, setCreatedPostId] = useState('')
   const editorRef = useRef(null)
+  const formRef = useRef(null)
 
-  function saveEssay(event, isDraft = false) {
+  async function saveEssay(event, isDraft = false) {
     event.preventDefault()
-    setNotice(isDraft ? 'Essay saved as a draft.' : `${title.trim() || 'New Essay'} is now live under Engineering.`)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    setError('')
+    setSubmitting(true)
+    try {
+      let postId = createdPostId
+      if (!postId) {
+        const fields = new FormData(formRef.current)
+        const post = await createResource('blogs', {
+          title: title.trim(),
+          slug: fields.get('slug')?.toString().trim() || title.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+          topic: fields.get('topic'),
+          excerpt: fields.get('excerpt')?.toString().trim() || '',
+          content: body,
+          status: 'draft',
+        })
+        if (!post?.id) throw new Error('The API did not return the created blog post ID.')
+        postId = post.id
+        setCreatedPostId(postId)
+      }
+
+      if (!isDraft) await publishResource('blogs', postId)
+      onSaved(isDraft ? 'Essay saved as a draft.' : 'Essay published.')
+    } catch (requestError) {
+      setError(requestError.message || 'Unable to save the essay.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   const wordCount = body.trim() ? body.trim().split(/\s+/).length : 0
 
   return (
     <div className="blog-page page-content">
-      {notice && (
-        <div className="publish-banner" role="status">
-          <div><Badge tone="green">Published</Badge> <strong>{notice}</strong></div>
-          <a href="/blog">Preview Article ↗</a>
-          <button type="button" aria-label="Dismiss notification" onClick={() => setNotice('')}>×</button>
-        </div>
-      )}
       <PageHeading
         eyebrow="WRITING STUDIO"
         title="Write & Publish Essay"
-        description="Draft distraction-free essays, estimate reading time, and notify your 418 followers on publish."
+        description="Draft, preview, and publish Markdown essays."
         action={<AdminButton onClick={onBack}>← Back to Blog</AdminButton>}
       />
 
-      <form className="essay-form" onSubmit={(event) => saveEssay(event)}>
+      {error && <p className="inline-notice" role="alert">{error}</p>}
+      <form ref={formRef} className="essay-form" onSubmit={(event) => saveEssay(event)}>
         <section className="panel editor-section">
           <SectionHeading title="Article details" />
           <div className="form-grid">
             <Field className="field-span" label="Article Title" value={title} onChange={(event) => setTitle(event.target.value)} placeholder="An essay title that makes readers curious..." required />
-            <Field label="URL Slug" placeholder="calm-interfaces" />
+            <Field label="URL Slug" name="slug" placeholder="calm-interfaces" />
             <label className="field">
               <span>Topic</span>
-              <select defaultValue="Engineering">
+              <select name="topic" defaultValue="Engineering">
                 <option>Engineering</option><option>Design</option><option>Notes</option>
               </select>
             </label>
-            <Field className="field-span" label="Publish Date" type="date" />
-            <TextField className="field-span" label="1–2 Line Excerpt (Blog Index Summary)" rows="2" placeholder="A short summary for your readers..." />
+            <TextField className="field-span" label="1–2 Line Excerpt (Blog Index Summary)" name="excerpt" rows="2" placeholder="A short summary for your readers..." />
           </div>
         </section>
 
@@ -96,65 +102,22 @@ export default function Addblog({ onNavigate, onBack }) {
           <div className="editor-meta">
             <span>{wordCount} words · {Math.max(1, Math.ceil(wordCount / 220))} min read</span>
           </div>
-          <div className="publish-options">
-            <label className="checkbox-field"><input type="checkbox" checked={followers} onChange={(event) => setFollowers(event.target.checked)} /><span>Notify 418 followers by email</span></label>
-            <label className="checkbox-field"><input type="checkbox" checked={rss} onChange={(event) => setRss(event.target.checked)} /><span>Include in RSS feed</span></label>
-          </div>
         </section>
 
         <section className="panel editor-section related-section">
-          <SectionHeading title="Related Content" detail="3 linked" />
-          <div className="related-grid">
-            <div className="related-list">
-              <h3>Linked Projects</h3>
-              {['Kestrel Telemetry Pipeline', 'Loomis Editorial CMS', 'Alder Design Tokens', 'Vireo Accessibility Auditor', 'Northwind Query Console'].map((item, index) => (
-                <label className="related-option" key={item}>
-                  <input type="checkbox" defaultChecked={index === 0} />
-                  <span>{item}</span>
-                  {index === 0 && <Badge>Work Project · 2026</Badge>}
-                </label>
-              ))}
-              <button type="button" className="text-link" onClick={(event) => onNavigate(event, '/projects')}>＋ Link project</button>
-            </div>
-            <div className="related-list">
-              <h3>Linked Blogs</h3>
-              {relatedEssays.map((item, index) => (
-                <label className="related-option" key={item}>
-                  <input type="checkbox" defaultChecked={index < 2} />
-                  <span>{item}</span>
-                  {index === 0 && <Badge>Design · 5 min read</Badge>}
-                  {index === 1 && <Badge>Engineering · 7 min read</Badge>}
-                </label>
-              ))}
-              <button type="button" className="text-link">＋ Link</button>
-            </div>
-          </div>
+          <SectionHeading title="Related content" detail="Not connected yet" />
+          <p className="empty-note">
+            Related content links are not included in the create and publish payloads used by this editor.
+          </p>
         </section>
 
         <div className="editor-actions">
-          <AdminButton variant="primary" type="submit">Publish Essay</AdminButton>
-          <AdminButton type="button" onClick={(event) => saveEssay(event, true)}>Save as Draft</AdminButton>
-          <AdminButton type="reset" onClick={() => { setTitle(''); setBody(''); setNotice('') }}>Clear editor</AdminButton>
+          <AdminButton variant="primary" type="submit" disabled={submitting}>{submitting ? 'Saving…' : createdPostId ? 'Retry Publish' : 'Publish Essay'}</AdminButton>
+          <AdminButton type="button" disabled={submitting} onClick={(event) => saveEssay(event, true)}>Save as Draft</AdminButton>
+          <AdminButton type="reset" onClick={() => { setTitle(''); setBody(''); setCreatedPostId('') }}>Clear editor</AdminButton>
         </div>
       </form>
 
-      <section className="dashboard-section recent-posts">
-        <SectionHeading title="Drafts & recent posts" detail="Click a draft to load into editor" />
-        <div className="content-list">
-          <article className="content-row">
-            <Badge tone="gold">Draft</Badge>
-            <div className="content-row-title"><strong>Zero-Downtime Postgres Partitioning Notes</strong><span>Engineering</span></div>
-            <button type="button" className="inline-action" onClick={() => setTitle('Zero-Downtime Postgres Partitioning Notes')}>Load Draft</button>
-          </article>
-          {recentPosts.map(([date, post, topic]) => (
-            <article className="content-row" key={post}>
-              <span className="content-date">{date}</span>
-              <div className="content-row-title"><strong>{post}</strong><span>{topic}</span></div>
-              <a className="inline-action" href="/blog">Preview ↗</a>
-            </article>
-          ))}
-        </div>
-      </section>
     </div>
   )
 }

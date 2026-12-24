@@ -19,7 +19,16 @@ const links = [
   { label: 'Inquiries', path: '/inquiries', id: 'inquiries', Icon: MailOutlinedIcon },
 ]
 
-export default function SideNav({ activePage, mobileOpen, onNavigate, onClose, onLogout, logoutError }) {
+export default function SideNav({
+  activePage,
+  mobileOpen,
+  onNavigate,
+  onClose,
+  onLogout,
+  logoutError,
+  unreadInquiryCount,
+  inquiryCountError,
+}) {
   return (
     <aside className={`side-nav${mobileOpen ? ' side-nav-open' : ''}`}>
       <div className="side-nav-brand">
@@ -42,7 +51,11 @@ export default function SideNav({ activePage, mobileOpen, onNavigate, onClose, o
           >
             <Icon aria-hidden="true" />
             <span>{label}</span>
-            {id === 'inquiries' && <span className="nav-count">3</span>}
+            {id === 'inquiries' && unreadInquiryCount !== null && (
+              <span className="nav-count" aria-label={`${unreadInquiryCount} unread inquiries`}>
+                {unreadInquiryCount}
+              </span>
+            )}
           </a>
         ))}
       </nav>
@@ -51,6 +64,7 @@ export default function SideNav({ activePage, mobileOpen, onNavigate, onClose, o
         <span aria-hidden="true">↗</span>
       </a>
       {logoutError && <p className="side-nav-error" role="alert">{logoutError}</p>}
+      {inquiryCountError && <p className="side-nav-error" role="alert">{inquiryCountError}</p>}
       <button className="side-nav-logout" type="button" onClick={onLogout}>Sign out</button>
     </aside>
   )
