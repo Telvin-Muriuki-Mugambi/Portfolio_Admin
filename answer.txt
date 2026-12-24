@@ -1,0 +1,95 @@
+Backend API contract
+
+There is no OpenAPI/Swagger endpoint configured. The backend routes are
+implemented in Flask and the API base URL for local development is
+http://localhost:5001.
+
+Authentication
+
+- POST /api/auth/login is the only auth API route.
+- JSON request: {"email":"admin@example.com","password":"..."}
+- Success (200): {"access_token":"<JWT>"}
+- Send that token on admin requests in the header:
+  Authorization: Bearer <access_token>
+- The API does not use cookie sessions. There is no
+  GET /api/auth/session, POST /api/auth/signup, or POST /api/auth/logout.
+- An initial admin is created with the repository's seed script:
+  pipenv run python scripts/seed_initial_data.py
+- Invalid credentials or missing/invalid/expired bearer tokens return 401.
+  A valid non-admin token returns 403.
+
+Admin resources
+
+All routes below are under /api/admin and require the bearer token:
+
+- projects
+- blogs (also available as /blog)
+- case-studies
+- experiences (also available as /experience)
+- tech-stack
+- socials (also available as /social-links)
+- testimonials
+- media
+- inquiries
+- followers
+- newsletters
+
+For each resource, the backend supports:
+
+- GET /<resource> — list (JSON array, except tech-stack is grouped by category)
+- POST /<resource> — create (201, serialized resource object)
+- GET /<resource>/<id> — detail (200, serialized resource object)
+- PATCH /<resource>/<id> — partial update (200, serialized resource object)
+- PUT /<resource>/<id> — full update (200, serialized resource object)
+- DELETE /<resource>/<id> — delete (204, empty response)
+
+List requests accept page and limit (defaults: 1 and 50; maximum limit: 100).
+Applicable filters include status, category, topic, and type.
+Tech-stack list example:
+{"Backend":[{"id":"...","name":"Flask","category":"Backend","appear":true,"display_order":0}]}
+
+Other admin endpoints:
+
+- GET /api/admin/dashboard
+- PATCH /api/admin/experiences/order with {"ids":["<experience-id>", ...]}
+- PATCH /api/admin/inquiries/mark-all-read
+- POST /api/admin/inquiries/<id>/replies
+- POST /api/admin/projects/<id>/publish
+- POST /api/admin/blogs/<id>/publish (also /blog/<id>/publish)
+- POST /api/admin/newsletters/<id>/publish
+- PUT or DELETE /api/admin/projects/<id>/blogs/<blog-id>
+- PUT or DELETE /api/admin/projects/<id>/tech-stack/<technology-id>
+- PUT or DELETE /api/admin/projects/<id>/media/<media-id>
+- PATCH /api/admin/projects/<id>/media/<media-id> with {"display_order":0}
+- PUT or DELETE /api/admin/blogs/<id>/media/<media-id>
+- PATCH /api/admin/blogs/<id>/media/<media-id> with {"display_order":0}
+
+Response shapes
+
+Resource responses are serialized with snake_case field names from the
+backend schemas, not the response shapes in Admin_Routes.md. Examples:
+
+Login:
+{"access_token":"<JWT>"}
+
+Project:
+{"id":"<uuid>","title":"Portfolio API","slug":"portfolio-api","summary":"...","timeline":"2026","content":"...","project_type":"Personal Project","category":"Backend","live_url":null,"repo_url":null,"status":"draft","is_featured":false,"published_at":null,"created_at":"<ISO-8601>","updated_at":"<ISO-8601>","tech_stack":[],"case_study":null,"media":[],"blogs":[],"testimonials":[]}
+
+Blog:
+{"id":"<uuid>","title":"Example","slug":"example","excerpt":"...","content":"Markdown body","topic":"Engineering","read_time_minutes":5,"status":"draft","published_at":null,"created_at":"<ISO-8601>","updated_at":"<ISO-8601>","projects":[],"media":[]}
+
+Dashboard:
+{"counts":{"projects":0,"blogs":0,"inquiries":0,"unreadInquiries":0,"followers":0,"activeFollowers":0},"recentInquiries":[],"recentProjects":[],"recentBlogs":[]}
+
+Errors use an error envelope, for example:
+{"error":{"code":"UNAUTHORIZED","message":"Authentication is required."}}
+Validation errors may also include "details". Successful delete and relation
+link/unlink operations return 204 with no body. Newsletter delivery and
+inquiry-reply delivery are not configured and return 501 rather than
+pretending the operation succeeded.
+
+The existing endpoints/Admin_Routes.md is not an accurate description of the
+implemented backend authentication contract: it describes cookie auth and
+session/signup/logout routes that do not exist. Its admin resource paths
+overlap partially, but frontend route proposals and response field names there
+should not be treated as the backend contract.

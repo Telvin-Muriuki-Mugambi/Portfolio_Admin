@@ -10,6 +10,7 @@ import Socials from '../pages/Socials'
 import Inquiries from '../pages/Inquiries'
 import Login from '../pages/Login'
 import { useAuth } from '../context/useAuth'
+import { getDashboard } from '../api/admin'
 
 const routes = {
   '/': { id: 'dashboard', component: Dashboard },
@@ -30,6 +31,8 @@ export default function Navigation() {
   const [route, setRoute] = useState(getRoute)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [logoutError, setLogoutError] = useState('')
+  const [unreadInquiryCount, setUnreadInquiryCount] = useState(null)
+  const [inquiryCountError, setInquiryCountError] = useState('')
   const { user, isLoading, initializationError, logout } = useAuth()
   const Page = route.component
 
@@ -45,6 +48,36 @@ export default function Navigation() {
       window.history.replaceState({}, '', '/login')
     } else if (user && window.location.pathname === '/login') {
       window.history.replaceState({}, '', '/')
+    }
+  }, [isLoading, user])
+
+  useEffect(() => {
+    if (isLoading || !user) return undefined
+
+    let active = true
+    const refreshUnreadCount = () => {
+      getDashboard()
+        .then((dashboard) => {
+          const count = Number(dashboard?.counts?.unreadInquiries)
+          if (!Number.isFinite(count)) throw new Error('The dashboard did not return a valid unread inquiry count.')
+          if (active) {
+            setUnreadInquiryCount(count)
+            setInquiryCountError('')
+          }
+        })
+        .catch((error) => {
+          if (active) {
+            setUnreadInquiryCount(null)
+            setInquiryCountError(error.message || 'Unable to load the unread inquiry count.')
+          }
+        })
+    }
+
+    refreshUnreadCount()
+    window.addEventListener('admin:inquiries-updated', refreshUnreadCount)
+    return () => {
+      active = false
+      window.removeEventListener('admin:inquiries-updated', refreshUnreadCount)
     }
   }, [isLoading, user])
 
@@ -91,6 +124,8 @@ export default function Navigation() {
         onClose={() => setMobileNavOpen(false)}
         onLogout={handleLogout}
         logoutError={logoutError}
+        unreadInquiryCount={unreadInquiryCount}
+        inquiryCountError={inquiryCountError}
       />
       {mobileNavOpen && (
         <button

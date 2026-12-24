@@ -1,100 +1,71 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AuthContext } from './useAuth'
-
-class AuthRequestError extends Error {
-  constructor(message, status) {
-    super(message)
-    this.name = 'AuthRequestError'
-    this.status = status
-  }
-}
-
-async function authRequest(path, { method = 'GET', body } = {}) {
-  const response = await fetch(path, {
-    method,
-    credentials: 'include',
-    headers: body ? { 'Content-Type': 'application/json' } : undefined,
-    body: body ? JSON.stringify(body) : undefined,
-  })
-
-  const payload = response.headers.get('content-type')?.includes('application/json')
-    ? await response.json()
-    : null
-
-  if (!response.ok) {
-    throw new AuthRequestError(
-      payload?.message || `Authentication request failed (${response.status}).`,
-      response.status,
-    )
-  }
-
-  return payload
-}
-
-function getUser(payload) {
-  if (!payload?.user) {
-    throw new Error('The authentication service did not return a user.')
-  }
-  return payload.user
-}
+import { apiGet, apiRequest, clearAccessToken, getAccessToken, setAccessToken } from '../api/client'
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(() => Boolean(getAccessToken()))
   const [initializationError, setInitializationError] = useState('')
 
   useEffect(() => {
     let active = true
+    const token = getAccessToken()
 
-    authRequest('/api/auth/session')
-      .then((payload) => {
-        if (active) setUser(getUser(payload))
+    if (!token) return undefined
+
+    apiGet('/admin/dashboard')
+      .then(() => {
+        if (active) setUser({ authenticated: true })
       })
       .catch((error) => {
         if (!active) return
-        if (error.status !== 401) {
-          setInitializationError(error.message || 'Unable to verify your session.')
-        }
+        if (error.status !== 401) setInitializationError(error.message || 'Unable to verify your session.')
       })
       .finally(() => {
         if (active) setIsLoading(false)
       })
 
+    const handleUnauthorized = () => {
+      clearAccessToken()
+      setUser(null)
+    }
+    window.addEventListener('admin:unauthorized', handleUnauthorized)
+
     return () => {
       active = false
+      window.removeEventListener('admin:unauthorized', handleUnauthorized)
     }
   }, [])
 
   const login = useCallback(async (credentials) => {
-    const payload = await authRequest('/api/auth/login', {
+    const payload = await apiRequest('/auth/login', {
       method: 'POST',
       body: credentials,
+      authenticated: false,
     })
-    const authenticatedUser = getUser(payload)
-    setUser(authenticatedUser)
+    if (!payload?.access_token) {
+      throw new Error('The authentication service did not return an access token.')
+    }
+    setAccessToken(payload.access_token)
+    try {
+      await apiGet('/admin/dashboard')
+    } catch (error) {
+      clearAccessToken()
+      throw error
+    }
+    setUser({ authenticated: true })
     setInitializationError('')
-    return authenticatedUser
-  }, [])
-
-  const signup = useCallback(async (details) => {
-    const payload = await authRequest('/api/auth/signup', {
-      method: 'POST',
-      body: details,
-    })
-    const authenticatedUser = getUser(payload)
-    setUser(authenticatedUser)
-    setInitializationError('')
-    return authenticatedUser
+    return { authenticated: true }
   }, [])
 
   const logout = useCallback(async () => {
-    await authRequest('/api/auth/logout', { method: 'POST' })
+    clearAccessToken()
     setUser(null)
   }, [])
 
   const value = useMemo(
-    () => ({ user, isLoading, initializationError, login, signup, logout }),
-    [user, isLoading, initializationError, login, signup, logout],
+    () => ({ user, isLoading, initializationError, login, logout }),
+    [user, isLoading, initializationError, login, logout],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

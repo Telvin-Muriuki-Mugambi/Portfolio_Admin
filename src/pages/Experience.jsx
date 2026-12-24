@@ -1,65 +1,87 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import '../styles/pages/experience.css'
 import { AdminButton, PageHeading, SectionHeading, Field, TextField } from '../components/PageElements'
-
-const startingRoles = [
-  {
-    period: '2023—Now',
-    role: 'Staff Product Engineer',
-    company: 'Northwind Labs',
-    impact: 'Leading frontend architecture and design system tooling for an observability platform serving 18,000 engineers.',
-  },
-  {
-    period: '2020—2023',
-    role: 'Senior Software Engineer',
-    company: 'Harbor Analytics',
-    impact: 'Owned the core reporting workspace and query builder, cutting p95 dashboard load times from 2.4s to 480ms.',
-  },
-  {
-    period: '2017—2020',
-    role: 'Product Engineer',
-    company: 'Fieldwork Studio',
-    impact: 'Partnered with seed-stage founders to ship MVPs, customer portals, and accessible marketing sites.',
-  },
-]
+import { createResource, deleteResource, listResource, updateResource } from '../api/admin'
 
 const blankRole = { role: '', company: '', start: '', end: '', impact: '', current: false }
 
 export default function Experience({ onNavigate }) {
-  const [roles, setRoles] = useState(startingRoles)
+  const [roles, setRoles] = useState([])
   const [form, setForm] = useState(blankRole)
   const [notice, setNotice] = useState('')
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(true)
   const [editingRole, setEditingRole] = useState(null)
+
+  const loadRoles = useCallback(async () => {
+    try {
+      setRoles(await listResource('experiences'))
+      setError('')
+    } catch (requestError) {
+      setError(requestError.message || 'Unable to load experience entries.')
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    listResource('experiences')
+      .then((items) => {
+        if (active) {
+          setRoles(items)
+          setError('')
+        }
+      })
+      .catch((requestError) => {
+        if (active) setError(requestError.message || 'Unable to load experience entries.')
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => { active = false }
+  }, [])
 
   function updateField(event) {
     const { name, value, checked, type } = event.target
     setForm((current) => ({ ...current, [name]: type === 'checkbox' ? checked : value }))
   }
 
-  function addRole(event) {
+  async function addRole(event) {
     event.preventDefault()
-    const period = `${form.start}—${form.current ? 'Now' : form.end}`
-    const updatedRole = { period, role: form.role, company: form.company, impact: form.impact }
-    if (editingRole) {
-      setRoles((current) => current.map((item) => item.company === editingRole ? updatedRole : item))
-    } else {
-      setRoles((current) => [updatedRole, ...current])
+    setError('')
+    const values = {
+      role: form.role,
+      company: form.company,
+      start_year: Number(form.start),
+      end_year: form.current ? null : Number(form.end),
+      current: form.current,
+      impact: form.impact,
     }
-    setForm(blankRole)
-    setNotice(editingRole ? 'Experience entry updated.' : 'Experience entry added to your timeline.')
-    setEditingRole(null)
+    try {
+      if (editingRole) {
+        await updateResource('experiences', editingRole, values)
+      } else {
+        await createResource('experiences', values)
+      }
+      await loadRoles()
+      setForm(blankRole)
+      setNotice(editingRole ? 'Experience entry updated.' : 'Experience entry added to your timeline.')
+      setEditingRole(null)
+    } catch (requestError) {
+      setError(requestError.message || 'Unable to save the experience entry.')
+    }
   }
 
   function editRole(item) {
-    const [start, end] = item.period.split('—')
-    setEditingRole(item.company)
+    setEditingRole(item.id)
     setForm({
       role: item.role,
       company: item.company,
-      start,
-      end: end === 'Now' || end === 'Present' ? '' : end,
+      start: item.start_year,
+      end: item.end_year ?? '',
       impact: item.impact,
-      current: end === 'Now',
+      current: item.current || item.end_year == null,
     })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -91,28 +113,36 @@ export default function Experience({ onNavigate }) {
           </div>
         </form>
         {notice && <p className="inline-notice" role="status">{notice}</p>}
+        {error && <p className="inline-notice" role="alert">{error}</p>}
       </section>
 
       <section className="dashboard-section timeline-section">
         <SectionHeading title="Published timeline" detail={`${roles.length} roles`} />
+        {loading && <p role="status">Loading experience entries…</p>}
         <div className="timeline-list">
-          {roles.map((item, index) => (
-            <article className="timeline-item" key={`${item.company}-${item.period}`}>
+          {roles.map((item) => (
+            <article className="timeline-item" key={item.id}>
               <span className="timeline-marker" aria-hidden="true" />
-              <div className="timeline-date">{item.period}</div>
+              <div className="timeline-date">{item.start_year}—{item.current || item.end_year == null ? 'Now' : item.end_year}</div>
               <div className="timeline-card">
                 <div className="timeline-card-header">
                   <div>
                     <h3>{item.role} <span>· {item.company}</span></h3>
-                    {index === 0 && item.period.endsWith('Now') && <span className="current-label">Current</span>}
+                    {item.current && <span className="current-label">Current</span>}
                   </div>
                   <div className="row-actions">
                     <AdminButton onClick={() => editRole(item)}>Edit</AdminButton>
-                    <AdminButton onClick={() => {
-                      setRoles((current) => current.filter((role) => role !== item))
-                      if (editingRole === item.company) {
-                        setEditingRole(null)
-                        setForm(blankRole)
+                    <AdminButton onClick={async () => {
+                      setError('')
+                      try {
+                        await deleteResource('experiences', item.id)
+                        setRoles((current) => current.filter((role) => role.id !== item.id))
+                        if (editingRole === item.id) {
+                          setEditingRole(null)
+                          setForm(blankRole)
+                        }
+                      } catch (requestError) {
+                        setError(requestError.message || 'Unable to remove the experience entry.')
                       }
                     }}>Remove</AdminButton>
                   </div>
