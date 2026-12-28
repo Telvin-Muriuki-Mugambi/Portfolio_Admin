@@ -4,6 +4,7 @@ import Dashboard from '../pages/Dashboard'
 import Experience from '../pages/Experience'
 import TechStack from '../pages/TechStack'
 import Projects from '../pages/Projects'
+import Testimonials from '../pages/Testimonials'
 import Blog from '../pages/Blog'
 import Newsletter from '../pages/Newsletter'
 import Socials from '../pages/Socials'
@@ -17,6 +18,7 @@ const routes = {
   '/experience': { id: 'experience', component: Experience },
   '/tech-stack': { id: 'tech-stack', component: TechStack },
   '/projects': { id: 'projects', component: Projects },
+  '/testimonials': { id: 'testimonials', component: Testimonials },
   '/blog': { id: 'blog', component: Blog },
   '/newsletter': { id: 'newsletter', component: Newsletter },
   '/socials': { id: 'socials', component: Socials },
@@ -146,14 +148,14 @@ export default function Navigation() {
           >
             <span className="material-symbols-outlined">menu</span>
           </button>
-          <span className="mobile-brand">Claire Mercer <span>ADMIN</span></span>
-          <a className="mobile-site-link" href="/">View Site ↗</a>
+          <span className="mobile-brand">Telvin Muriuki <span>ADMIN</span></span>
+          <a className="mobile-site-link" href="https://telvin-muriuki-mugambi.github.io/Muriuki_Telvin_Davis_Mugambi_Portfolio/">View Site ↗</a>
         </header>
         <main className="page-main">
           <Page onNavigate={navigate} />
           <footer className="site-footer">
-            <span>© 2026 Claire Mercer · Studio Admin</span>
-            <a href="/">Public Site ↗</a>
+            <span>© 2026 Telvin Muriuki · Studio Admin</span>
+            <a href="https://telvin-muriuki-mugambi.github.io/Muriuki_Telvin_Davis_Mugambi_Portfolio/">Public Site ↗</a>
           </footer>
         </main>
       </div>

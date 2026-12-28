@@ -70,6 +70,9 @@ Successful deletes return `204 No Content`.
 | PUT / DELETE | `/api/admin/blogs/:id/media/:mediaId` | Link or unlink blog media |
 | PATCH | `/api/admin/blogs/:id/media/:mediaId` | Set media `display_order` |
 
+A testimonial belongs to at most one project. Link it by sending `project_id` to
+`PATCH /api/admin/testimonials/:id`, or `null` to unlink it.
+
 Newsletter and inquiry-reply delivery are not configured; those operations
 return `501 Not Implemented` rather than reporting false success.
 
@@ -136,5 +139,5 @@ Dashboard responses contain `counts`, `recentInquiries`, `recentProjects`, and
 
 These are client-side Admin screens, not backend endpoints:
 
-`/login`, `/`, `/experience`, `/tech-stack`, `/projects`, `/blog`,
+`/login`, `/`, `/experience`, `/tech-stack`, `/projects`, `/testimonials`, `/blog`,
 `/newsletter`, `/socials`, and `/inquiries`.

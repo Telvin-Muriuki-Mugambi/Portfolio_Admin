@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import '../styles/pages/inquiries.css'
 import { AdminButton, Badge, PageHeading, SectionHeading } from '../components/PageElements'
 import { apiPatch, apiPost } from '../api/client'
+import { inquiryTypeLabel, isUnread } from '../utils/inquiries'
 import { listResource, notifyInquiriesChanged, updateResource } from '../api/admin'
 
 const filters = ['All', 'Unread', 'Freelance', 'Hiring', 'General']
@@ -46,11 +47,10 @@ export default function Inquiries() {
 
   const visibleItems = useMemo(
     () => items.filter((item) => {
-      if (item.archived_at || item.archived) return false
-      const unread = !(item.read_at || item.read)
-      if (filter === 'Unread') return unread
+      if (item.status === 'archived') return false
+      if (filter === 'Unread') return isUnread(item)
       if (filter === 'All') return true
-      return item.category === filter
+      return item.inquiry_type === filter.toLowerCase()
     }),
     [items, filter],
   )
@@ -92,7 +92,7 @@ export default function Inquiries() {
     }
   }
 
-  const unreadCount = items.filter((item) => !(item.read_at || item.read) && !(item.archived_at || item.archived)).length
+  const unreadCount = items.filter(isUnread).length
 
   return (
     <div className="inquiries-page page-content">
@@ -127,23 +127,23 @@ export default function Inquiries() {
         {loading && <p role="status">Loading inquiries…</p>}
         <div className="inquiry-cards">
           {visibleItems.map((item) => (
-            <article className={`inquiry-card${!(item.read_at || item.read) ? ' unread' : ''}`} key={item.id}>
+            <article className={`inquiry-card${isUnread(item) ? ' unread' : ''}`} key={item.id}>
               <div className="inquiry-card-header">
                 <div className="inquiry-person">
                   <span className="avatar">{item.name.split(' ').map((part) => part[0]).join('')}</span>
                   <div><h3>{item.name}</h3><span>{item.email}</span></div>
                 </div>
                 <div className="inquiry-meta">
-                  <Badge tone={item.category === 'Freelance' ? 'blue' : item.category === 'Hiring' ? 'gold' : 'default'}>{item.type || item.category}</Badge>
+                  <Badge tone={item.inquiry_type === 'freelance' ? 'blue' : item.inquiry_type === 'hiring' ? 'gold' : 'default'}>{inquiryTypeLabel(item)}</Badge>
                   <time>{item.created_at?.slice(0, 10)}</time>
                 </div>
               </div>
-              <p className="inquiry-message">{item.message || item.content}</p>
-              {item.replies?.length > 0 && <span className="reply-status">Replied ✓</span>}
+              <p className="inquiry-message">{item.message}</p>
+              {item.status === 'replied' && <span className="reply-status">Replied ✓</span>}
               <div className="inquiry-actions">
                 <AdminButton variant="primary" onClick={() => { setReplying(replying === item.id ? null : item.id); setReplyBody('') }}>Reply</AdminButton>
-                <AdminButton onClick={() => updateInquiry(item, { read: !(item.read_at || item.read) })}>{item.read_at || item.read ? 'Mark Unread' : 'Mark Read'}</AdminButton>
-                <AdminButton onClick={() => updateInquiry(item, { archived: true })}>Archive</AdminButton>
+                <AdminButton onClick={() => updateInquiry(item, { status: isUnread(item) ? 'read' : 'unread' })}>{isUnread(item) ? 'Mark Read' : 'Mark Unread'}</AdminButton>
+                <AdminButton onClick={() => updateInquiry(item, { status: 'archived' })}>Archive</AdminButton>
               </div>
               {replying === item.id && (
                 <form className="reply-form" onSubmit={(event) => sendReply(event, item)}>

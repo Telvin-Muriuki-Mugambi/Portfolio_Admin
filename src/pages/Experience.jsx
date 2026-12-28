@@ -51,12 +51,11 @@ export default function Experience({ onNavigate }) {
     event.preventDefault()
     setError('')
     const values = {
-      role: form.role,
-      company: form.company,
+      role_title: form.role,
+      organization: form.company,
       start_year: Number(form.start),
       end_year: form.current ? null : Number(form.end),
-      current: form.current,
-      impact: form.impact,
+      impact_statement: form.impact,
     }
     try {
       if (editingRole) {
@@ -76,12 +75,12 @@ export default function Experience({ onNavigate }) {
   function editRole(item) {
     setEditingRole(item.id)
     setForm({
-      role: item.role,
-      company: item.company,
+      role: item.role_title,
+      company: item.organization,
       start: item.start_year,
       end: item.end_year ?? '',
-      impact: item.impact,
-      current: item.current || item.end_year == null,
+      impact: item.impact_statement,
+      current: item.end_year == null,
     })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -123,12 +122,12 @@ export default function Experience({ onNavigate }) {
           {roles.map((item) => (
             <article className="timeline-item" key={item.id}>
               <span className="timeline-marker" aria-hidden="true" />
-              <div className="timeline-date">{item.start_year}—{item.current || item.end_year == null ? 'Now' : item.end_year}</div>
+              <div className="timeline-date">{item.start_year}—{item.end_year == null ? 'Now' : item.end_year}</div>
               <div className="timeline-card">
                 <div className="timeline-card-header">
                   <div>
-                    <h3>{item.role} <span>· {item.company}</span></h3>
-                    {item.current && <span className="current-label">Current</span>}
+                    <h3>{item.role_title} <span>· {item.organization}</span></h3>
+                    {item.end_year == null && <span className="current-label">Current</span>}
                   </div>
                   <div className="row-actions">
                     <AdminButton onClick={() => editRole(item)}>Edit</AdminButton>
@@ -147,7 +146,7 @@ export default function Experience({ onNavigate }) {
                     }}>Remove</AdminButton>
                   </div>
                 </div>
-                <p>{item.impact}</p>
+                <p>{item.impact_statement}</p>
               </div>
             </article>
           ))}
