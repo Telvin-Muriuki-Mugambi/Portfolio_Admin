@@ -54,7 +54,7 @@ export default function Newsletter() {
       const issue = await createResource('newsletters', {
         subject: subject.trim(),
         preview_text: previewText.trim(),
-        body: body.trim(),
+        content: body.trim(),
         status: 'draft',
       })
       if (!issue?.id) throw new Error('The API did not return the created newsletter ID.')
@@ -90,7 +90,7 @@ export default function Newsletter() {
       {notice && <p className="inline-notice" role="status">{notice}</p>}
       {error && <p className="inline-notice" role="alert">{error}</p>}
 
-      <form className="newsletter-form" onSubmit={(event) => { event.preventDefault(); saveIssue('Published') }}>
+      <form className="newsletter-form" onSubmit={(event) => { event.preventDefault(); saveIssue('published') }}>
         <section className="panel newsletter-composer">
           <SectionHeading title="Write a newsletter" detail="Compose your next issue" />
           <div className="newsletter-fields">
@@ -109,6 +109,7 @@ export default function Newsletter() {
                 value={previewText}
                 onChange={(event) => setPreviewText(event.target.value)}
                 placeholder="A short summary shown in the inbox"
+                required
               />
             </label>
             <div className="field newsletter-body-field">
@@ -146,7 +147,7 @@ export default function Newsletter() {
           </section>
           <div className="editor-actions newsletter-actions">
             <AdminButton variant="primary" type="submit" disabled={saving}>{saving ? 'Saving…' : 'Publish Newsletter'}</AdminButton>
-            <AdminButton type="button" disabled={saving} onClick={() => saveIssue('Draft')}>Save as Draft</AdminButton>
+            <AdminButton type="button" disabled={saving} onClick={() => saveIssue('draft')}>Save as Draft</AdminButton>
           </div>
         </section>
       </form>
@@ -158,12 +159,12 @@ export default function Newsletter() {
           <div className="content-list">
             {issues.map((issue) => (
               <article className="content-row newsletter-issue-row" key={issue.id}>
-                <span className="content-date">{issue.published_at?.slice(0, 10) || issue.created_at?.slice(0, 10) || '—'}</span>
+                <span className="content-date">{issue.sent_at?.slice(0, 10) || issue.created_at?.slice(0, 10) || '—'}</span>
                 <div className="content-row-title">
                   <strong>{issue.subject || 'Untitled newsletter'}</strong>
                   {issue.preview_text && <span>{issue.preview_text}</span>}
                 </div>
-                <Badge tone={issue.status === 'published' ? 'green' : 'gold'}>{issue.status}</Badge>
+                <Badge tone={issue.status === 'sent' ? 'green' : 'gold'}>{issue.status}</Badge>
               </article>
             ))}
           </div>

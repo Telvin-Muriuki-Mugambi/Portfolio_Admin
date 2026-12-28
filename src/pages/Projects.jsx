@@ -6,6 +6,7 @@ import '../styles/pages/projects.css'
 
 export default function Projects() {
   const [addingProject, setAddingProject] = useState(false)
+  const [editingProject, setEditingProject] = useState(null)
   const [projects, setProjects] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -40,11 +41,18 @@ export default function Projects() {
     return () => { active = false }
   }, [])
 
-  if (addingProject) {
+  function closeEditor() {
+    setAddingProject(false)
+    setEditingProject(null)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
+  if (addingProject || editingProject) {
     return <Addprojects
-      onBack={() => setAddingProject(false)}
+      project={editingProject}
+      onBack={closeEditor}
       onSaved={(message) => {
-        setAddingProject(false)
+        closeEditor()
         setNotice(message)
         loadProjects()
       }}
@@ -56,7 +64,7 @@ export default function Projects() {
       <PageHeading
         eyebrow="PORTFOLIO"
         title="Projects"
-        description="Review the projects in your portfolio, or create a new case study."
+        description="Review and edit the projects in your portfolio, or create a new case study."
         action={<AdminButton variant="primary" onClick={() => { setNotice(''); setAddingProject(true) }}>＋ Add Project</AdminButton>}
       />
 
@@ -73,7 +81,14 @@ export default function Projects() {
                 <strong>{project.title}</strong>
                 <span>{project.project_type || project.category}</span>
               </div>
-              <Badge tone={project.status === 'published' ? 'green' : 'gold'}>{project.status}</Badge>
+              <div className="row-actions">
+                <Badge tone={project.status === 'published' ? 'green' : 'gold'}>{project.status}</Badge>
+                <AdminButton aria-label={`Edit ${project.title}`} onClick={() => {
+                  setNotice('')
+                  setEditingProject(project)
+                  window.scrollTo({ top: 0, behavior: 'instant' })
+                }}>Edit</AdminButton>
+              </div>
             </article>
           ))}
           {!projects.length && <p>No projects have been created yet.</p>}

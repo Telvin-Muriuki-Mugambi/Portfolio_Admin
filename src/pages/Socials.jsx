@@ -46,9 +46,9 @@ export default function Socials() {
 
   async function addSocialLink(event) {
     event.preventDefault()
-    const newLink = { label: label.trim(), description: description.trim(), href: href.trim() }
-    if (links.some((link) => link.label.toLowerCase() === newLink.label.toLowerCase())) {
-      setNotice(`${newLink.label} is already in your social links.`)
+    const newLink = { platform: label.trim(), description: description.trim(), url: href.trim() }
+    if (links.some((link) => link.platform.toLowerCase() === newLink.platform.toLowerCase())) {
+      setNotice(`${newLink.platform} is already in your social links.`)
       return
     }
 
@@ -60,7 +60,7 @@ export default function Socials() {
       setDescription('')
       setHref('')
       setAddingLink(false)
-      setNotice(`${newLink.label} added to your social links.`)
+      setNotice(`${newLink.platform} added to your social links.`)
     } catch (requestError) {
       setError(requestError.message || 'Unable to add this social link.')
     }
@@ -71,9 +71,9 @@ export default function Socials() {
     try {
       await deleteResource('socials', link.id)
       setLinks((current) => current.filter((item) => item.id !== link.id))
-      setNotice(`${link.label} removed from your social links.`)
+      setNotice(`${link.platform} removed from your social links.`)
     } catch (requestError) {
-      setError(requestError.message || `Unable to remove ${link.label}.`)
+      setError(requestError.message || `Unable to remove ${link.platform}.`)
     }
   }
 
@@ -100,13 +100,13 @@ export default function Socials() {
             {links.map((link) => (
               <article className="social-link-row" key={link.id}>
                 <div className="social-link-copy">
-                  <a href={link.href || link.url} target="_blank" rel="noreferrer">{link.label}</a>
+                  <a href={link.url} target="_blank" rel="noreferrer">{link.platform}</a>
                   <p>{link.description}</p>
-                  <span>{link.href || link.url}</span>
+                  <span>{link.url}</span>
                 </div>
                 <AdminButton
                   className="social-remove-button"
-                  aria-label={`Remove ${link.label}`}
+                  aria-label={`Remove ${link.platform}`}
                   onClick={() => removeSocialLink(link)}
                 >
                   Remove

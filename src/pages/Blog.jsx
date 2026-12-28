@@ -6,6 +6,7 @@ import '../styles/pages/blog.css'
 
 export default function Blog() {
   const [addingPost, setAddingPost] = useState(false)
+  const [editingPost, setEditingPost] = useState(null)
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -40,11 +41,18 @@ export default function Blog() {
     return () => { active = false }
   }, [])
 
-  if (addingPost) {
+  function closeEditor() {
+    setAddingPost(false)
+    setEditingPost(null)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
+  if (addingPost || editingPost) {
     return <Addblog
-      onBack={() => setAddingPost(false)}
+      post={editingPost}
+      onBack={closeEditor}
       onSaved={(message) => {
-        setAddingPost(false)
+        closeEditor()
         setNotice(message)
         loadPosts()
       }}
@@ -56,7 +64,7 @@ export default function Blog() {
       <PageHeading
         eyebrow="WRITING STUDIO"
         title="Blog"
-        description="Review your drafts and published posts, or start a new essay."
+        description="Review and edit your drafts and published posts, or start a new essay."
         action={<AdminButton variant="primary" onClick={() => { setNotice(''); setAddingPost(true) }}>＋ Add Blog</AdminButton>}
       />
 
@@ -73,9 +81,14 @@ export default function Blog() {
                 <strong>{post.title}</strong>
                 <span>{post.topic}{post.read_time_minutes ? ` · ${post.read_time_minutes} min read` : ''}</span>
               </div>
-              <Badge tone={post.status === 'published' ? 'green' : 'gold'}>
-                {post.status}
-              </Badge>
+              <div className="row-actions">
+                <Badge tone={post.status === 'published' ? 'green' : 'gold'}>{post.status}</Badge>
+                <AdminButton aria-label={`Edit ${post.title}`} onClick={() => {
+                  setNotice('')
+                  setEditingPost(post)
+                  window.scrollTo({ top: 0, behavior: 'instant' })
+                }}>Edit</AdminButton>
+              </div>
             </article>
           ))}
           {!posts.length && <p>No blog posts have been created yet.</p>}

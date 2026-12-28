@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import '../styles/pages/dashboard.css'
 import { AdminButton, Badge, PageHeading, SectionHeading } from '../components/PageElements'
 import { apiPatch } from '../api/client'
+import { inquiryTypeLabel, isUnread } from '../utils/inquiries'
 import { getDashboard, notifyInquiriesChanged } from '../api/admin'
 
 export default function Dashboard({ onNavigate }) {
@@ -41,7 +42,7 @@ export default function Dashboard({ onNavigate }) {
 
   async function markInquiryRead(inquiry) {
     try {
-      await apiPatch(`/admin/inquiries/${encodeURIComponent(inquiry.id)}`, { read: true })
+      await apiPatch(`/admin/inquiries/${encodeURIComponent(inquiry.id)}`, { status: 'read' })
       notifyInquiriesChanged()
       await loadDashboard()
     } catch (requestError) {
@@ -103,17 +104,17 @@ export default function Dashboard({ onNavigate }) {
         />
         <div className="inquiry-preview-list">
           {messages.map((message) => {
-            const isRead = Boolean(message.read_at || message.read)
+            const isRead = !isUnread(message)
             return (
               <article className={`inquiry-preview${isRead ? ' is-read' : ''}`} key={message.id}>
                 <div className="inquiry-preview-top">
                   <div>
                     <strong>{message.name}</strong>
-                    <Badge tone={isRead ? 'default' : 'blue'}>{message.type || message.category}</Badge>
+                    <Badge tone={isRead ? 'default' : 'blue'}>{inquiryTypeLabel(message)}</Badge>
                   </div>
                   <time>{message.created_at?.slice(0, 10)}</time>
                 </div>
-                <p>{message.message || message.content}</p>
+                <p>{message.message}</p>
                 {!isRead && <button type="button" className="inline-action" onClick={() => markInquiryRead(message)}>Mark Read</button>}
               </article>
             )
