@@ -115,7 +115,7 @@ export default function Addprojects({ project, onBack, onSaved }) {
       {error && <p className="inline-notice" role="alert">{error}</p>}
       <form ref={formRef} className="project-editor" onSubmit={(event) => submitProject(event, project ? project.status : 'published')}>
         <section className="panel editor-section">
-          <SectionHeading title="Identity & Classification" detail="Step 1 of 3" />
+          <SectionHeading title="Identity & Classification" detail="Step 1 of 2" />
           <div className="form-grid">
             <Field label="Project Title" name="title" defaultValue={project?.title} placeholder="e.g. Northwind Query Console" required />
             <Field label="URL Slug" name="slug" defaultValue={project?.slug} placeholder="northwind-query-console" required />
